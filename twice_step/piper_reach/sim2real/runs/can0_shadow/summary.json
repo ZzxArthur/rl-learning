@@ -1,0 +1,183 @@
+{
+  "mode": "live_read_only",
+  "interface": "can0",
+  "replay_input": null,
+  "weights_path": "/home/hatepp/piper/RL/twice_step/piper_reach/ai/rl/her/actor.pt",
+  "weights_sha256": "1a645b762379a04a0ab7bae6fce23fb291609b9a60d97fe5c5754e0200f79131",
+  "target_base_xyz_m": [
+    0.35,
+    -0.15,
+    0.3
+  ],
+  "profile": "observed_3a",
+  "sdk_dh_offset": 1,
+  "hw_to_nominal_sim_offset_deg": [
+    0,
+    2,
+    -2,
+    0,
+    0,
+    0
+  ],
+  "received_frames": 25913,
+  "frame_id_counts": {
+    "0x212": 1592,
+    "0x251": 1600,
+    "0x252": 1600,
+    "0x253": 1600,
+    "0x254": 1601,
+    "0x255": 1600,
+    "0x256": 1600,
+    "0x261": 320,
+    "0x262": 320,
+    "0x263": 320,
+    "0x264": 320,
+    "0x265": 320,
+    "0x266": 320,
+    "0x3A0": 1600,
+    "0x3A1": 1600,
+    "0x3A2": 1600,
+    "0x3A3": 1600,
+    "0x3A4": 1600,
+    "0x3A5": 1600,
+    "0x3A6": 1600,
+    "0x3A7": 1600
+  },
+  "interface_counter_delta": {
+    "rx_packets": 25917,
+    "tx_packets": 0,
+    "rx_errors": 0,
+    "rx_dropped": 0
+  },
+  "actor_samples": 199,
+  "skipped": {
+    "missing_or_unverified_feedback": 1,
+    "waiting_for_velocity_history": 1
+  },
+  "control_period_s": 0.04,
+  "training_joint_step_rad": 0.12,
+  "preview_step_cap_deg": 0.5,
+  "sim_home_deg": [
+    0.0,
+    89.95437383553924,
+    -77.26335867339151,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "nominal_hw_home_deg": [
+    0.0,
+    87.95437383553924,
+    -75.26335867339151,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "samples_per_second": 24.999553849502558,
+  "worst_feedback_age_ms": 1.455561,
+  "worst_sdk_fk_vs_flange_mm": 0.002410438087314779,
+  "worst_sdk_fk_vs_flange_deg": 0.0029372099175349626,
+  "worst_reach_model_vs_feedback_mm": 1.4134802557831248,
+  "last_sample": {
+    "t_s": 8.000166103,
+    "feedback_age_ms": 1.398936,
+    "q_hw_deg": [
+      92.379,
+      0.137,
+      0.0,
+      1.008,
+      21.662,
+      6.784
+    ],
+    "q_sim_rad": [
+      1.6123177096998418,
+      0.03729768611511882,
+      -0.03490658503988659,
+      0.017592918860102842,
+      0.37807322256701165,
+      0.11840313645529531
+    ],
+    "dq_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "driver_speed_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "status_raw_hex": "0200010200000000",
+    "flange_feedback_xyz_m": [
+      -0.002782,
+      0.052716,
+      0.17912
+    ],
+    "flange_feedback_rpy_deg": [
+      155.696,
+      71.513,
+      -112.693
+    ],
+    "sdk_fk_vs_flange_mm": 0.002410438087314779,
+    "sdk_fk_vs_flange_deg": 0.0029372099175349626,
+    "reach_model_xyz_m": [
+      -0.008357960872555942,
+      0.13874702978124226,
+      0.15315445220039986
+    ],
+    "reach_model_velocity_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "reach_from_feedback_flange_xyz_m": [
+      -0.006946586353378229,
+      0.13880401030311781,
+      0.15310247508782715
+    ],
+    "reach_model_vs_feedback_mm": 1.4134802557831248,
+    "goal_relative_m": [
+      0.3583579608725559,
+      -0.2887470297812422,
+      0.14684554779960013
+    ],
+    "sim_home_error_deg": [
+      92.379,
+      -87.81737383553924,
+      75.26335867339151,
+      1.008,
+      21.662,
+      6.784
+    ],
+    "action": [
+      -0.9985527992248535,
+      -0.9999986886978149,
+      -0.9999613165855408,
+      -0.9796434044837952,
+      -0.9999575614929199,
+      1.0
+    ],
+    "nominal_sdk_target_deg": [
+      85.513456678013,
+      -2.0,
+      -6.875227574003598,
+      -5.727531900569861,
+      14.786798244111464,
+      13.659493541569878
+    ],
+    "preview_sdk_target_mdeg": [
+      91879,
+      -363,
+      -500,
+      508,
+      21162,
+      7284
+    ]
+  }
+}

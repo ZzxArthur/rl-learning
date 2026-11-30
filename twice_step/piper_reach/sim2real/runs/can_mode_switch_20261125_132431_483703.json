@@ -1,0 +1,111 @@
+{
+  "interface": "can0",
+  "requested_command": {
+    "id": "0x151",
+    "data_hex": "01010f0000000000",
+    "meaning": "CAN, MOVE J, position-velocity mode"
+  },
+  "mode_requests_sent": 1,
+  "interface_tx_packets_delta": 1,
+  "decision": "can_move_j_confirmed",
+  "before": {
+    "status": {
+      "0x3A0:0000000000000000": 101
+    },
+    "joint_and_mode_counts": {
+      "0x2A1": 0,
+      "0x3A0": 101,
+      "0x2A5": 0,
+      "0x2A6": 0,
+      "0x2A7": 0,
+      "0x3A4": 100,
+      "0x3A5": 100,
+      "0x3A6": 100
+    },
+    "latest_status": {
+      "0x3A0": "0000000000000000"
+    },
+    "latest_joints": {
+      "0x3A4": "00016821fffff772",
+      "0x3A5": "000005e700000204",
+      "0x3A6": "0000582700001a76"
+    },
+    "motors_enabled": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "local_tx_confirmations": 0
+  },
+  "attempts": [
+    {
+      "status": {
+        "0x3A0:0000010000000000": 1,
+        "0x3A0:0100010000000000": 139
+      },
+      "joint_and_mode_counts": {
+        "0x2A1": 0,
+        "0x3A0": 140,
+        "0x2A5": 0,
+        "0x2A6": 0,
+        "0x2A7": 0,
+        "0x3A4": 140,
+        "0x3A5": 140,
+        "0x3A6": 140
+      },
+      "latest_status": {
+        "0x3A0": "0100010000000000"
+      },
+      "latest_joints": {
+        "0x3A4": "00016821fffff772",
+        "0x3A5": "000005e700000204",
+        "0x3A6": "0000582700001a76"
+      },
+      "motors_enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "local_tx_confirmations": 1
+    }
+  ],
+  "after": {
+    "status": {
+      "0x3A0:0000010000000000": 1,
+      "0x3A0:0100010000000000": 139
+    },
+    "joint_and_mode_counts": {
+      "0x2A1": 0,
+      "0x3A0": 140,
+      "0x2A5": 0,
+      "0x2A6": 0,
+      "0x2A7": 0,
+      "0x3A4": 140,
+      "0x3A5": 140,
+      "0x3A6": 140
+    },
+    "latest_status": {
+      "0x3A0": "0100010000000000"
+    },
+    "latest_joints": {
+      "0x3A4": "00016821fffff772",
+      "0x3A5": "000005e700000204",
+      "0x3A6": "0000582700001a76"
+    },
+    "motors_enabled": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "local_tx_confirmations": 1
+  }
+}

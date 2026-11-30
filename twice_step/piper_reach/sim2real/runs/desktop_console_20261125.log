@@ -1,0 +1,25 @@
+输入 x y z（米）到点，status 查看状态，stop 停止，views 打开相机，quit 退出。
+日志 /home/hatepp/piper/RL/twice_step/piper_reach/sim2real/runs/control_20261125_132032_033477.jsonl
+piper> 
+等六轴和法兰反馈
+
+检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈
+[ WARN:0@11.418] global cap_v4l.cpp:1048 tryIoctl VIDEOIO(V4L2:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._Dabai_DC1_CC15C52034Z-video-index0): select() timeout.
+相机采集失败 Wrist /dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._Dabai_DC1_CC15C52034Z-video-index0。可输入 views 重试。
+piper> piper> piper> 请输入三个坐标（米），或输入 status / stop / quit。
+[ WARN:0@30.936] global cap_v4l.cpp:1048 tryIoctl VIDEOIO(V4L2:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._Dabai_DC1_CC1WC52010P-video-index0): select() timeout.
+相机采集失败 Global /dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._Dabai_DC1_CC1WC52010P-video-index0。可输入 views 重试。
+piper> 这个目标未执行。检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈
+输入 x y z（米）到点，status 查看状态，stop 停止，views 打开相机，quit 退出。
+日志 /home/hatepp/piper/RL/twice_step/piper_reach/sim2real/runs/control_20261125_132206_994224.jsonl
+piper> 
+等六轴和法兰反馈
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+
+检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈
+相机 | 全局 出图 | 腕部 等帧
+相机 | 全局 出图 | 腕部 出图
+piper> 请输入三个坐标（米），或输入 status / stop / quit。
+piper> 这个目标未执行。检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈
+piper> 检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈 | 六轴角度 ° [92.193, -2.19, 1.511, 0.516, 22.567, 6.774] | 六轴使能 [False, False, False, False, False, False]
+piper> 这个目标未执行。检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈

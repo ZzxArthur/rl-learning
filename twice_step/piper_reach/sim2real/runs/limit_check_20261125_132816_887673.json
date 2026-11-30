@@ -1,0 +1,68 @@
+{
+  "interface": "can0",
+  "query": "0x472 / axis, 0x01",
+  "status": {
+    "0x3A0": "0100010000000000"
+  },
+  "motor_enabled": {
+    "5": false,
+    "4": false,
+    "3": false,
+    "2": false,
+    "1": false,
+    "6": false
+  },
+  "angle_feedback_deg": {
+    "0x3a4": [
+      92.193,
+      -2.19
+    ],
+    "0x3a5": [
+      1.5110000000000001,
+      0.516
+    ],
+    "0x3a6": [
+      22.567,
+      6.774
+    ]
+  },
+  "confirmed_arm_limits": {
+    "1": {
+      "min_deg": -150.0,
+      "max_deg": 150.0,
+      "max_speed_raw": 300,
+      "payload_hex": "0105dcfa24012c00"
+    },
+    "2": {
+      "min_deg": 0.0,
+      "max_deg": 180.0,
+      "max_speed_raw": 300,
+      "payload_hex": "0207080000012c00"
+    },
+    "3": {
+      "min_deg": -170.0,
+      "max_deg": 0.0,
+      "max_speed_raw": 300,
+      "payload_hex": "030000f95c012c00"
+    },
+    "4": {
+      "min_deg": -100.0,
+      "max_deg": 100.0,
+      "max_speed_raw": 300,
+      "payload_hex": "0403e8fc18012c00"
+    },
+    "5": {
+      "min_deg": -70.0,
+      "max_deg": 70.0,
+      "max_speed_raw": 300,
+      "payload_hex": "0502bcfd44012c00"
+    },
+    "6": {
+      "min_deg": -180.0,
+      "max_deg": 180.0,
+      "max_speed_raw": 300,
+      "payload_hex": "060708f8f8012c00"
+    }
+  },
+  "reply_0x473_count": 6
+}

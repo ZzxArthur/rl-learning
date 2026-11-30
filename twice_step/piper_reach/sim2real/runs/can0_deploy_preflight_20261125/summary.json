@@ -1,0 +1,77 @@
+{
+  "mode": "live_read_only",
+  "interface": "can0",
+  "replay_input": null,
+  "weights_path": "/home/hatepp/piper/RL/twice_step/piper_reach/ai/rl/her/actor.pt",
+  "weights_sha256": "1a645b762379a04a0ab7bae6fce23fb291609b9a60d97fe5c5754e0200f79131",
+  "target_base_xyz_m": [
+    0.35,
+    -0.15,
+    0.3
+  ],
+  "profile": "observed_3a",
+  "sdk_dh_offset": 1,
+  "hw_to_nominal_sim_offset_deg": [
+    0,
+    2,
+    -2,
+    0,
+    0,
+    0
+  ],
+  "received_frames": 9718,
+  "frame_id_counts": {
+    "0x212": 597,
+    "0x251": 600,
+    "0x252": 600,
+    "0x253": 600,
+    "0x254": 600,
+    "0x255": 600,
+    "0x256": 600,
+    "0x261": 120,
+    "0x262": 120,
+    "0x263": 120,
+    "0x264": 120,
+    "0x265": 120,
+    "0x266": 120,
+    "0x3A0": 600,
+    "0x3A1": 600,
+    "0x3A2": 600,
+    "0x3A3": 600,
+    "0x3A4": 600,
+    "0x3A5": 601,
+    "0x3A6": 600,
+    "0x3A7": 600
+  },
+  "interface_counter_delta": {
+    "rx_packets": 9729,
+    "tx_packets": 0,
+    "rx_errors": 0,
+    "rx_dropped": 0
+  },
+  "actor_samples": 0,
+  "skipped": {
+    "missing_or_unverified_feedback": 1,
+    "waiting_for_velocity_history": 1,
+    "state_outside_training_joint_limits": 74
+  },
+  "control_period_s": 0.04,
+  "training_joint_step_rad": 0.12,
+  "preview_step_cap_deg": 0.5,
+  "sim_home_deg": [
+    0.0,
+    89.95437383553924,
+    -77.26335867339151,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "nominal_hw_home_deg": [
+    0.0,
+    87.95437383553924,
+    -75.26335867339151,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,4 @@
+{"time": "2026-11-25T13:20:32.034087", "event": "state", "profile": null, "status": "等六轴和法兰反馈", "motors_enabled": null}
+{"time": "2026-11-25T13:20:32.074620", "event": "state", "profile": "observed_3a", "status": "检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈", "motors_enabled": [false, false, false, false, false, false]}
+{"time": "2026-11-25T13:21:21.373397", "event": "blocked_target", "target_m": [0.5, 0.5, 0.5], "reason": "检测到旧 0x3A* 反馈，控制需要恢复到标准 0x2A* 反馈"}
+{"time": "2026-11-25T13:22:05.711684", "event": "closed"}

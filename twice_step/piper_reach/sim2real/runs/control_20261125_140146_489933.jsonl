@@ -1,0 +1,3 @@
+{"time": "2026-11-25T14:01:46.490431", "event": "state", "profile": null, "status": "模式待确认 | 等六轴和法兰反馈", "motors_enabled": null}
+{"time": "2026-11-25T14:01:46.531371", "event": "state", "profile": "observed_3a", "status": "模式 0200010201000000（0x3A0） | 控制器状态 0200010201000000，请检查手臂模式或故障", "motors_enabled": [true, true, true, true, true, true]}
+{"time": "2026-11-25T14:02:21.660702", "event": "closed"}

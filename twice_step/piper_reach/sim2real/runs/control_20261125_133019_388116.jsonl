@@ -1,0 +1,4 @@
+{"time": "2026-11-25T13:30:19.388664", "event": "state", "profile": null, "status": "模式待确认 | 等六轴和法兰反馈", "motors_enabled": null}
+{"time": "2026-11-25T13:30:19.429940", "event": "state", "profile": "observed_3a", "status": "CAN / MOVE J（0x3A0） | 实测关节角超限。J2 -2.190°（限位 0° 到 180°），J3 1.511°（限位 -170° 到 0°）", "motors_enabled": [false, false, false, false, false, false]}
+{"time": "2026-11-25T13:30:20.592662", "event": "quit"}
+{"time": "2026-11-25T13:30:20.592721", "event": "closed"}
