@@ -1,0 +1,18 @@
+{
+  "variant": "flat_brake",
+  "seed": 43,
+  "step": 40000,
+  "elapsed_s": 525.4784991419874,
+  "contact_steps": 3023,
+  "best_goal_error_mm": 4.434655368748133,
+  "reward_components": {
+    "hand": -4645.619259516942,
+    "goal": -16468.010255135505,
+    "action": -158.68811274642198,
+    "height": -69.7801947553249,
+    "tilt": -36.4554816319202,
+    "brake": -17.864039770458916,
+    "force": 0.0,
+    "success": 14.0
+  }
+}

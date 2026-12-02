@@ -1,0 +1,372 @@
+[
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_040000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -136.3499083375779,
+    "std_reward": 0.0,
+    "min_reward": -136.3499083375779,
+    "max_reward": -136.3499083375779,
+    "mean_final_distance_m": 0.04329202241639912,
+    "min_final_distance_m": 0.04329202241639912,
+    "max_final_distance_m": 0.04329202241639912,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 304640,
+        "reward": -136.3499083375779,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.04329202241639912,
+        "final_block_position_m": [
+          0.0029807728711913144,
+          0.19481807291665845,
+          0.012991478669589116
+        ]
+      }
+    ],
+    "training_env_steps": 40000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_080000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -151.74714718142204,
+    "std_reward": 0.0,
+    "min_reward": -151.74714718142204,
+    "max_reward": -151.74714718142204,
+    "mean_final_distance_m": 0.08088237515230641,
+    "min_final_distance_m": 0.08088237515230641,
+    "max_final_distance_m": 0.08088237515230641,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 201490,
+        "reward": -151.74714718142204,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.08088237515230641,
+        "final_block_position_m": [
+          0.04077325012103711,
+          0.20420008037575607,
+          0.0029914779617839188
+        ]
+      }
+    ],
+    "training_env_steps": 80000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_120000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -136.48852391590896,
+    "std_reward": 0.0,
+    "min_reward": -136.48852391590896,
+    "max_reward": -136.48852391590896,
+    "mean_final_distance_m": 0.1310642467287818,
+    "min_final_distance_m": 0.1310642467287818,
+    "max_final_distance_m": 0.1310642467287818,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 383084,
+        "reward": -136.48852391590896,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.1310642467287818,
+        "final_block_position_m": [
+          -0.1645166997344832,
+          0.24090755746577328,
+          0.002991477961783926
+        ]
+      }
+    ],
+    "training_env_steps": 120000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_160000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -126.07595053459337,
+    "std_reward": 0.0,
+    "min_reward": -126.07595053459337,
+    "max_reward": -126.07595053459337,
+    "mean_final_distance_m": 0.07867573227081545,
+    "min_final_distance_m": 0.07867573227081545,
+    "max_final_distance_m": 0.07867573227081545,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 434745,
+        "reward": -126.07595053459337,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.07867573227081545,
+        "final_block_position_m": [
+          -0.11486321460483052,
+          0.22419441975704563,
+          0.002991477961783923
+        ]
+      }
+    ],
+    "training_env_steps": 160000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_200000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -130.53486987251466,
+    "std_reward": 0.0,
+    "min_reward": -130.53486987251466,
+    "max_reward": -130.53486987251466,
+    "mean_final_distance_m": 0.12929250032453693,
+    "min_final_distance_m": 0.12929250032453693,
+    "max_final_distance_m": 0.12929250032453693,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 606508,
+        "reward": -130.53486987251466,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.12929250032453693,
+        "final_block_position_m": [
+          -0.13004560202335017,
+          0.29278114138348815,
+          0.0029914779617839318
+        ]
+      }
+    ],
+    "training_env_steps": 200000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_240000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -102.8739321061664,
+    "std_reward": 0.0,
+    "min_reward": -102.8739321061664,
+    "max_reward": -102.8739321061664,
+    "mean_final_distance_m": 0.01961252268834473,
+    "min_final_distance_m": 0.01961252268834473,
+    "max_final_distance_m": 0.01961252268834473,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 634059,
+        "reward": -102.8739321061664,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.01961252268834473,
+        "final_block_position_m": [
+          -0.02452175904740228,
+          0.18795528733368191,
+          0.002991477961783947
+        ]
+      }
+    ],
+    "training_env_steps": 240000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_280000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -131.56722989141278,
+    "std_reward": 0.0,
+    "min_reward": -131.56722989141278,
+    "max_reward": -131.56722989141278,
+    "mean_final_distance_m": 0.06621829907555946,
+    "min_final_distance_m": 0.06621829907555946,
+    "max_final_distance_m": 0.06621829907555946,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 356331,
+        "reward": -131.56722989141278,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.06621829907555946,
+        "final_block_position_m": [
+          0.024055440413106057,
+          0.18321418199957898,
+          0.0029914779617839196
+        ]
+      }
+    ],
+    "training_env_steps": 280000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_320000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -139.45628883766415,
+    "std_reward": 0.0,
+    "min_reward": -139.45628883766415,
+    "max_reward": -139.45628883766415,
+    "mean_final_distance_m": 0.07776061362602725,
+    "min_final_distance_m": 0.07776061362602725,
+    "max_final_distance_m": 0.07776061362602725,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 12479,
+        "reward": -139.45628883766415,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.07776061362602725,
+        "final_block_position_m": [
+          0.0377601505844096,
+          0.20026835160934206,
+          0.0029914779617839717
+        ]
+      }
+    ],
+    "training_env_steps": 320000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_360000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -196.53734265355212,
+    "std_reward": 0.0,
+    "min_reward": -196.53734265355212,
+    "max_reward": -196.53734265355212,
+    "mean_final_distance_m": 0.09854103338811797,
+    "min_final_distance_m": 0.09854103338811797,
+    "max_final_distance_m": 0.09854103338811797,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 733274,
+        "reward": -196.53734265355212,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.09854103338811797,
+        "final_block_position_m": [
+          0.055010544950083076,
+          0.2261406122630367,
+          0.002991477961783958
+        ]
+      }
+    ],
+    "training_env_steps": 360000
+  },
+  {
+    "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_400000.pt",
+    "environment": "PiperPushEnv",
+    "action_mode": "tanh(mean)",
+    "num_episodes": 1,
+    "unique_initial_observations": 1,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "mean_reward": -153.68119484293655,
+    "std_reward": 0.0,
+    "min_reward": -153.68119484293655,
+    "max_reward": -153.68119484293655,
+    "mean_final_distance_m": 0.08,
+    "min_final_distance_m": 0.08,
+    "max_final_distance_m": 0.08,
+    "replay_episodes": [],
+    "visualized_episodes": [],
+    "episodes": [
+      {
+        "episode": 1,
+        "seed": 192884,
+        "reward": -153.68119484293655,
+        "steps": 300,
+        "success": false,
+        "fallen": false,
+        "terminated": false,
+        "truncated": true,
+        "final_distance_m": 0.08,
+        "final_block_position_m": [
+          0.04,
+          0.2,
+          0.002991477961946018
+        ]
+      }
+    ],
+    "training_env_steps": 400000
+  }
+]

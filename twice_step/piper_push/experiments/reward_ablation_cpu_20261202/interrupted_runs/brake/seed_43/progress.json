@@ -1,0 +1,18 @@
+{
+  "variant": "brake",
+  "seed": 43,
+  "step": 9000,
+  "elapsed_s": 87.26127817307133,
+  "contact_steps": 0,
+  "best_goal_error_mm": 80.0,
+  "reward_components": {
+    "hand": -1195.6289492850217,
+    "goal": -3600.0000000005443,
+    "action": -31.665739017678362,
+    "height": 0.0,
+    "tilt": 0.0,
+    "brake": 0.0,
+    "force": 0.0,
+    "success": 0.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variant": "flat",
+  "seed": 44,
+  "step": 40000,
+  "elapsed_s": 487.279280220042,
+  "contact_steps": 2751,
+  "best_goal_error_mm": 2.0967690184335606,
+  "reward_components": {
+    "hand": -4607.12798975119,
+    "goal": -16799.31108282693,
+    "action": -153.21104740036583,
+    "height": -212.43087740215336,
+    "tilt": -220.49366128341183,
+    "brake": 0.0,
+    "force": 0.0,
+    "success": 0.0
+  }
+}

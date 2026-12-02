@@ -1,0 +1,33 @@
+{
+  "seed": 42,
+  "num_steps": 400000,
+  "checkpoint_interval": 40000,
+  "device": "cpu",
+  "torch_threads": 1,
+  "reward_formula": "-d_hand - 5*d_goal - 0.01*mean(action**2) + is_success",
+  "reward_config": {
+    "kz": 0,
+    "kt": 0,
+    "kv": 0,
+    "kw": 0,
+    "fmax": 1,
+    "kf": 0
+  },
+  "preserved_checkpoint_sha256": {
+    "sac_checkpoint.pt": "234ec12483a7b9d85b5ddb07ad5b160206a88f0a0e0c22a83419c69ffc392060",
+    "sac_flat_checkpoint.pt": "94158cae693c75ed50624da8dd5b308226d2f51d03bc1fe3dda191aa06588a9e"
+  },
+  "source_sha256": {
+    "train.py": "39b6d163cac4bfb2a8b5a2893df49267c527243aef50853a07c93fbb699d1491",
+    "env.py": "2e4995b76e8cde9a69decbf8975fcd46fa50c60e5fdccde1a93c013ead126177",
+    "evaluate.py": "207c74dd209449f8eece56925f5b781f5b32e79e6589fcad3dec692de04e9860",
+    "actor.py": "b2522950adcb5d647b8b4a7b15496a4e77ab3c396ff1474fed5011b6f200e71e",
+    "critic.py": "76d7776102ab7996e9663586084122693abe2b9c167a7a125bf4ab30133c5523",
+    "updata.py": "e5c78f364b414f695176b9edacc1aad0f9f11fc2e439ea06af79c154aaf3e182",
+    "replaybuffer.py": "a7f32716fe537352489b4f1dd262bea377a879256fd15c0ca29cd2b8910b08df",
+    "scene.py": "cd4aaacbee8bee80ccfcb35adcb16e242c13adaef6558a9d07b123ed0212b1e7",
+    "workbench.py": "ae17aa6406f50240b78094839932c723b06777d7d45d5ef95f254c545ae00e73",
+    "initial_state.json": "2bedc51a14bcd0bec4c20cda29d1a3e236946b413f3a59ed3bd2dd169a07d9f3"
+  },
+  "training_pid": 3580596
+}

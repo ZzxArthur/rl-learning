@@ -16,6 +16,30 @@
 
 场景采用打印件的 STL 凸网格作为碰撞几何，毫米导入时换算为米。模型的 `nq=15`、`nv=14`、`nu=7`。手指碰撞使用完整可见网格的凸包。方块与桌面、手指的接触时间常数暂取 0.008 秒、阻尼比 1，属于仿真设计参数，需结合实际接触校正。
 
+## 评估与可视化
+
+```bash
+/home/hatepp/miniconda3/envs/piper/bin/python -B twice_step/piper_push/evaluate.py
+```
+
+默认读取同目录的 `sac_original_long_checkpoint.pt`，先用 10 个不重复随机种子评分，再从其中随机选 5 局，在一个 MuJoCo 窗口中按原动作序列依次回放。该权重在长训练首次达到 40,000 步后生成。推理默认从 Actor 的策略分布采样动作，并以每局种子设置 Torch 采样种子；添加 `--deterministic` 可切换到 `tanh(mean)` 均值动作，原 `--stochastic` 参数仍可使用。成功依据环境中连续 10 步到位停稳的判定，另行统计掉落与超时、原始总奖励和最终 XY 平面误差。逐局记录及汇总覆盖保存到 `evaluation_results.json`。添加 `--no-render` 可只评分，`--checkpoint` 可指定权重路径，`--output` 可将记录写入指定文件。
+
+当前 `reset` 恢复固定的机械臂、方块和目标位置，因此均值动作会重复同一轨迹，随机动作评估反映同一初态下的采样波动。脚本打印实际不同初始观测的数量。评估直接创建本项目的 `PiperPushEnv`，以当前环境的 42 维观测、6 维动作核对权重。新权重保存 `env_id=PiperPushEnv`；历史 `sac_checkpoint.pt` 的元数据仍沿用 `Reacher-v5`。评估文件主要代码由 AI 助手完成。
+
+## 当前原奖励长训练
+
+恢复最初的 `-d_hand - 5*d_goal - 0.01*mean(action**2) + is_success`。新增惩罚的 `kz`、`kt`、`kv`、`kw`、`kf` 均为 0，接触力接口继续记录载荷。`train.py` 使用 CPU 单线程、种子 42 和 400,000 环境步，网络与 SAC 更新沿用现有配置。
+
+每 40,000 步在 `checkpoints/original_reward_400k/` 保存阶段 Actor，并更新最新权重 `sac_original_long_checkpoint.pt`。后续训练的阶段保存后在固定场景随机评估 10 次，将结果追加到该目录的 `evaluation_history.json`；评估后恢复 Torch、NumPy 随机数状态再继续训练。`sac_original_long_best.pt` 按成功次数优先、其次平均终点 XY 误差较小的规则保留最佳已评估阶段；它不是可恢复优化器和经验池的完整训练快照。现有已完成训练的阶段历史及 best 权重来自此前的一次均值评估，评估模式修改不会追溯替换这些历史权重。
+
+长训练日志为 `original_long_training.log`，启动配置与旧权重校验值在 `original_long_training_config.json`，每 10 局平均奖励曲线在训练结束时保存为 `training_original_long_rewards.png`。此前平放训练的 `sac_flat_checkpoint.pt`、`training_flat_rewards.png` 和最初的 `sac_checkpoint.pt` 均保留。可通过 `--checkpoint` 显式选择历史权重。阶段记录主要由 AI 助手完成。
+
+## 轻推奖励
+
+`env.py` 的 `_get_push_contact_load()` 读取机械臂 `link1`～`link8` 与方块之间各接触点的力大小并相加，排除桌面支撑力。`step()` 在每个物理子步读取一次，将超过 `self.fmax` 的部分取控制周期平均，奖励中加入 `-self.kf * mean_excess_force`。当前 `fmax=1 N`、`kf=0`，力惩罚关闭；此前对照的启用值为 `kf=0.01`。参数在环境的 `__init__()` 调整。
+
+`step()` 返回的 `info` 包含本控制周期的 `push_force_peak_N`、`mean_excess_force_N` 和 `reward_force`。接触力只用于奖励和统计。该项是软惩罚，实际接触力可能超过阈值；关节驱动力矩上限及 CAN 真机控制没有在此修改。改变奖励后需要重新训练才能检验策略是否学会轻推。接触力接口及其接入主要由 AI 助手完成。
+
 ## 打印方块
 
 导入 [STL](assets/push_block_50x50x30mm.stl)，按毫米和 100% 比例打印。[OpenSCAD 源文件](assets/push_block_50x50x30mm.scad)可调整尺寸。

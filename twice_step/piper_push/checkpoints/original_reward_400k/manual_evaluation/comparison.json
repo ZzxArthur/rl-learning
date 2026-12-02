@@ -1,0 +1,62 @@
+{
+  "selection_at_start": {
+    "latest_step": 360000,
+    "best_step": 240000
+  },
+  "action_seed_generator": 20261202,
+  "fixed_initial_state": true,
+  "results": [
+    {
+      "step": 240000,
+      "mode": "mean",
+      "num_episodes": 1,
+      "success": 0,
+      "fallen": 0,
+      "timeouts": 1,
+      "mean_reward": -102.8739321061664,
+      "mean_error_mm": 19.61252268834473,
+      "min_error_mm": 19.61252268834473,
+      "max_error_mm": 19.61252268834473,
+      "mean_steps": 300.0
+    },
+    {
+      "step": 360000,
+      "mode": "mean",
+      "num_episodes": 1,
+      "success": 0,
+      "fallen": 0,
+      "timeouts": 1,
+      "mean_reward": -196.53734265355212,
+      "mean_error_mm": 98.54103338811797,
+      "min_error_mm": 98.54103338811797,
+      "max_error_mm": 98.54103338811797,
+      "mean_steps": 300.0
+    },
+    {
+      "step": 360000,
+      "mode": "stochastic",
+      "num_episodes": 100,
+      "success": 74,
+      "fallen": 0,
+      "timeouts": 26,
+      "mean_reward": -54.12502538137357,
+      "mean_error_mm": 23.883814796592407,
+      "min_error_mm": 2.9864759802800136,
+      "max_error_mm": 189.15604067203103,
+      "mean_steps": 141.15
+    },
+    {
+      "step": 240000,
+      "mode": "stochastic",
+      "num_episodes": 100,
+      "success": 12,
+      "fallen": 0,
+      "timeouts": 88,
+      "mean_reward": -94.42926116769613,
+      "mean_error_mm": 21.754135555178152,
+      "min_error_mm": 7.02526870137545,
+      "max_error_mm": 85.16929589649813,
+      "mean_steps": 289.34
+    }
+  ]
+}

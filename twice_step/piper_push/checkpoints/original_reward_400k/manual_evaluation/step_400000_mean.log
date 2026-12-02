@@ -1,0 +1,10 @@
+评估权重 /home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/step_400000.pt
+环境 PiPER Push，动作方式 tanh(mean)。
+当前采用固定起点、方块及目标，统计用于固定场景重复评估。
+第   1 局 | 种子 175733 | 奖励 -153.681 | 步数 300 | 最终平面误差 80.00 mm | 超时
+
+成功 0/1，成功率 0.0%
+平均奖励 -153.681，标准差 0.000，最低 -153.681，最高 -153.681
+最终平面误差平均 80.00 mm，最小 80.00 mm，最大 80.00 mm
+1 个随机种子对应 1 种初始观测。
+评估记录 /home/hatepp/piper/RL/twice_step/piper_push/checkpoints/original_reward_400k/manual_evaluation/step_400000_mean.json
