@@ -22,21 +22,92 @@
 /home/hatepp/miniconda3/envs/piper/bin/python -B twice_step/piper_push/evaluate.py
 ```
 
-默认读取同目录的 `sac_original_long_checkpoint.pt`，先用 10 个不重复随机种子评分，再从其中随机选 5 局，在一个 MuJoCo 窗口中按原动作序列依次回放。该权重在长训练首次达到 40,000 步后生成。推理默认从 Actor 的策略分布采样动作，并以每局种子设置 Torch 采样种子；添加 `--deterministic` 可切换到 `tanh(mean)` 均值动作，原 `--stochastic` 参数仍可使用。成功依据环境中连续 10 步到位停稳的判定，另行统计掉落与超时、原始总奖励和最终 XY 平面误差。逐局记录及汇总覆盖保存到 `evaluation_results.json`。添加 `--no-render` 可只评分，`--checkpoint` 可指定权重路径，`--output` 可将记录写入指定文件。
+优先读取同目录的 `sac_contact_randomized_best.pt`；新模型尚未生成时，继续使用历史 `sac_directional_best.pt`。先用 10 个不重复随机种子评分，再从其中随机选 5 局，在一个 MuJoCo 窗口中按原动作序列依次回放。推理默认从 Actor 的策略分布采样动作，并以每局种子设置 Torch 采样种子；添加 `--deterministic` 可切换到 `tanh(mean)` 均值动作，原 `--stochastic` 参数仍可使用。成功依据环境中连续 10 步到位停稳的判定，另行统计掉落与超时、总奖励和最终 XY 平面误差。逐局记录及汇总覆盖保存到 `evaluation_results.json`。添加 `--no-render` 可只评分，`--checkpoint` 可指定历史权重路径，`--output` 可将记录写入指定文件。
 
-当前 `reset` 恢复固定的机械臂、方块和目标位置，因此均值动作会重复同一轨迹，随机动作评估反映同一初态下的采样波动。脚本打印实际不同初始观测的数量。评估直接创建本项目的 `PiperPushEnv`，以当前环境的 42 维观测、6 维动作核对权重。新权重保存 `env_id=PiperPushEnv`；历史 `sac_checkpoint.pt` 的元数据仍沿用 `Reacher-v5`。评估文件主要代码由 AI 助手完成。
+评估从权重恢复网络结构、随机初态和奖励配置。旧权重保持单层 256 Tanh、固定初态及旧奖励；新权重使用三层网络和扰动初态。随机环境评估按方块位于目标右、左、上、下依次轮换；10 局对应 3/3/2/2 局，另行汇总各侧成功率。方块的径向、切向位置和关节角仍由种子随机生成。回放保存并复用 `seed + reset_options`，恢复原初态及原动作序列。结果记录初始方块位置、关节角和桌力/下压力的均值与峰值。初态采样随机性与策略动作采样随机性是两件事，当前没有额外外力或传感器噪声测试。观测仍为 42 维、动作为 6 维。不同奖励版本的总奖励不宜直接横比，应比较成功率、终点误差和接触载荷。评估文件主要代码由 AI 助手完成。
 
-## 当前原奖励长训练
+## GPU 并行版：物理、奖励、经验池和 SAC 更新
 
-恢复最初的 `-d_hand - 5*d_goal - 0.01*mean(action**2) + is_success`。新增惩罚的 `kz`、`kt`、`kv`、`kw`、`kf` 均为 0，接触力接口继续记录载荷。`train.py` 使用 CPU 单线程、种子 42 和 400,000 环境步，网络与 SAC 更新沿用现有配置。
+```bash
+twice_step/piper_reach/.venv_mjwarp/bin/python -B -u twice_step/piper_push/train_gpu.py
+```
 
-每 40,000 步在 `checkpoints/original_reward_400k/` 保存阶段 Actor，并更新最新权重 `sac_original_long_checkpoint.pt`。后续训练的阶段保存后在固定场景随机评估 10 次，将结果追加到该目录的 `evaluation_history.json`；评估后恢复 Torch、NumPy 随机数状态再继续训练。`sac_original_long_best.pt` 按成功次数优先、其次平均终点 XY 误差较小的规则保留最佳已评估阶段；它不是可恢复优化器和经验池的完整训练快照。现有已完成训练的阶段历史及 best 权重来自此前的一次均值评估，评估模式修改不会追溯替换这些历史权重。
+复用已安装的 MuJoCo Warp 3.16.0、Warp 1.19.0 和 PyTorch 2.14.1 CUDA 环境。`train_gpu.py` 顶部集中设置参数；`gpu_env.py` 在 GPU 上并行推进物理、计算 42 维观测和原奖励、随机化并重置完成的环境；`gpu_replaybuffer.py` 将 30 万条转移保留在显存。网络沿用当前 Actor/Critic 和 SAC 公式。CPU 仍负责 Python 调度、日志与权重保存；每个阶段的 10 局随机策略评估继续使用独立 CPU MuJoCo，检验 GPU 训练策略在原环境中的表现。[官方 MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) · [官方 API](https://mujoco.readthedocs.io/en/stable/mjwarp/api.html)
+
+默认 64 个并行环境，总计 3,000,000 条转移（不是每个环境各 300 万）。每并行步产生 64 条转移并进行 64 次 batch=256 的 SAC 更新，保持预热后每条转移对应一次更新。预热从 5000 对齐为 5056 条，因此计划总更新数为 2,994,944。可以通过 `--num-envs`、`--steps`、`--gradient-steps` 调整；更改更新次数会改变学习预算，不能只按环境步数比较。GPU 经验池使用有放回均匀采样，原 CPU 池使用无放回采样，二者并非逐次相同的实验。
+
+手指—方块的凸几何距离使用官方 distance sensor；碰桌力和向下压块力依然每个物理子步累计，再计算 20 子步平均成本。关节扰动与方块四侧随机化在 GPU 上完成，穿入检查和局部重置保留。终局观测先入经验池，再重置，超时仍保留 TD bootstrap。MuJoCo Warp 使用单精度和不同的接触求解实现，接触力和长轨迹不保证与 CPU 逐位相同；当前 capsule–mesh 配对的 GPU 多点接触支持存在限制。不能据此宣称 GPU 训练自动改善成功率。
+
+正式产物默认存入 `checkpoints/full_gpu_3m/`：`training_config.json`、`training_episodes.csv`、阶段权重与评估、`latest.pt`、`best.pt` 和 `final.pt`。`best.pt` 由 CPU 阶段评估选择；添加 `--no-eval` 后不会生成最佳模型。输出目录已有训练记录时要求使用新的 `--output-dir`，防止覆盖正式训练。检查点包含 Actor、Critic、目标网络、优化器及 log_alpha，未保存经验池及环境状态，目前没有精确续训入口。新权重可沿用原评估界面：
+
+```bash
+/home/hatepp/miniconda3/envs/piper/bin/python -B twice_step/piper_push/evaluate.py --checkpoint twice_step/piper_push/checkpoints/full_gpu_3m/best.pt
+```
+
+原 `train.py` 和现有训练权重保留。单环境 CPU 物理版正在运行时无法原地转换为 GPU 并行版，后者需要新进程和新的训练轮次。上述三个 GPU 文件主要代码由 AI 助手完成。
+
+已完成真实 CUDA 验证：64 环境入口采集 8192 条转移、执行 3136 次更新并保存有限权重；另用 8 环境跑通逐局 CSV、120 次更新与 10 局原 CPU 环境评估。局部重置、成功/超时/掉桌、接触归并和凸几何距离检查通过。64 环境零动作的纯环境短测约 5057 条转移/秒，此数字不包含 SAC 更新、评估或日志，不能用它估算完整训练耗时。测试权重、日志及评估文件使用临时目录，验证后已清理；正式学习效果尚待长期训练验证。
+
+## 单环境配置：三层网络、接触成本与随机初态
+
+```bash
+/home/hatepp/miniconda3/envs/piper/bin/python -B twice_step/piper_push/train.py 2>&1 | tee twice_step/piper_push/contact_randomized_training.log
+```
+
+本轮使用 300 万步配置，实际进度以正式日志及阶段评估为准。`train.py` 保持直接展开的训练循环，顶部集中设置网络、随机初态、力惩罚及 SAC 参数。
+
+- Actor：`42 → 512 → 256 → 256`，各隐藏层 ReLU，独立输出六维 mean 和 log_std。
+- 每个 Critic：`48 → 512 → 256 → 256 → 1`，各隐藏层 ReLU；仍有两在线 Q 和两目标 Q。结构接口参考 [SB3 SAC](https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/sac/policies.py)，没有引入 SB3 依赖。
+- 目标保持 `(-4,20,0.3)` cm。方块在目标四侧等概率采样，径向距离 7–9 cm、切向偏移 ±1 cm。上/下分别对应基座 +Y/−Y。
+- 初始六关节在“记录姿态 ±5°”与合法关节范围的交集内直接均匀采样。J2/J3 接近限位，实际扰动不对称；不先采样再裁剪。采样后同步 qpos/ctrl、清零速度，并排除初始机器人穿入超过 0.5 mm 的状态；最多尝试 64 次，失败明确报错。使用 Gymnasium 的 `self.np_random`，首次设种子、后续延续序列，参见 [Farama Fetch 初态实现](https://github.com/Farama-Foundation/Gymnasium-Robotics/blob/main/gymnasium_robotics/envs/fetch/fetch_env.py)。
+
+`_get_contact_loads()` 对每个物理子步分别统计机器人与桌板/桌架的直接接触载荷、机器人对方块的向下压力。排除固定底座、安装板、地面以及方块与桌面的支撑力。下压力由世界坐标的负 Z 分量计算；法向力不能直接当成世界 Z。坐标变换与受力体符号按 [MuJoCo 官方实现](https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_core_smooth.c) 核对。
+
+```text
+r_table = -0.2 * mean(clip((F_table - 1 N) / 20 N, 0, 1))
+r_down  = -0.2 * mean(clip((F_down - 0.5 N) / 5 N, 0, 1))
+```
+
+mean 是一个控制周期内 20 个物理子步的平均。每项成本范围为 [-0.2,0]；上限只控制奖励尺度，不是物理限力。保留原始接触力均值和峰值，正常水平推力不计入向下压力。旧总推块力项 `kf`、方块平放和速度项继续保持零。两个新力系数在环境默认值中也为零，以保持历史权重评估可复现；新训练显式开启。
+
+同时记录关节目标与实际角度的最大误差、驱动力矩范数、关节速度范数，辅助检查持续顶住不动。接触惩罚不能保证消除电机堵转。当前腕部仍用 capsule 近似碰撞几何，局部与可见网格约有 5–8 mm 差异；执行器力矩上限仍沿用原资产，真机迁移前需核对。
+
+SAC 训练预算为 3,000,000 环境步，batch 256，经验池 300,000，预热 5000，三个学习率 3e-4，gamma=.99、tau=.005、初始 alpha=.2、目标熵 -6。每 100,000 步保存至 `checkpoints/contact_randomized_gpu_3m/` 并评估 10 局。最新和最佳 Actor 分别为 `sac_contact_randomized_checkpoint.pt`、`sac_contact_randomized_best.pt`。逐局指标和奖励分解写入 `contact_randomized_training_episodes.csv`，实际启动配置写入 `contact_randomized_training_config.json`，结束曲线为 `training_contact_randomized_rewards.png`；旧训练产物保持原路径。
+
+新网络参数量为 Actor 222,220、每个 Critic 222,465。已完成 128 次真实 CUDA 更新及新模型 CPU 评估；随机初态和力的几何/符号检查通过。这些验证不能证明新策略的学习效果或四个方向均可完成。此轮网络构造、初态采样、力奖励、训练记录与评估适配主要由 AI 助手完成，用户原 SAC 更新算法保留。
+
+## 历史方向引导训练：100 万步 GPU SAC
+
+该轮源码与资产保存在 `checkpoints/directional_gpu_1m/source_snapshot.zip`，当前 `train.py` 已用于上面的新配置。
+
+`env.py` 默认采用 `directional` 奖励。令方块到目标的平面单位方向为 `u`，TCP 相对方块的平面偏移为 `offset`，`behind=dot(offset,-u)`。正数表示末端位于能够朝目标推的后侧，横向偏差为 `norm(offset+u*behind)`。本轮在原目标距离、动作成本和成功奖励基础上加入：
+
+- 接近：`-2 * gap`，`gap` 是两根实际手指碰撞凸包到方块的最小非负距离。
+- 方向：`-2 * lateral - 3 * max(-behind, 0)`，减少横向偏移和位于错误推侧的情况。
+- 高度：`-2 * abs(TCP_z - (block_z + 0.013))`。13 mm 是当前直立夹爪的几何参考偏移，不能解释为所有手腕姿态下的真实接触点。
+- 推进：`20 * (上一步目标距离 - 当前目标距离)`，向目标移动获得正值，远离获得负值。
+
+距离单位均为米。整块进入目标区且高度正确后，关闭接近、方向和 TCP 高度引导，让策略能够停止推挤并等待方块停稳。平放、速度、力惩罚本轮保持关闭；接触载荷继续统计。奖励各项在 `step()` 的 `info` 中分别返回。这里使用的是 MuJoCo 凸几何距离，参见 [mj_geomDistance](https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-geomdistance)。
+
+网络保持原来的单层 256 单元 Tanh。训练种子 42，1,000,000 环境步；Actor、Critic 和 alpha 学习率均为 3e-4，batch 256，经验池 100,000 条转移，随机预热 5000 步，之后每环境步更新一次，gamma=0.99、tau=0.005、初始 alpha=0.2，自动熵目标改为 `-action_dimension=-6`。基础超参数参考 [Stable-Baselines3 SAC 官方实现](https://stable-baselines3.readthedocs.io/en/master/_modules/stable_baselines3/sac/sac.html)，奖励及预热长度是本任务的实验选择。
+
+Actor、两在线 Critic、两目标 Critic、alpha 及训练 batch 在 CUDA 上计算；MuJoCo 物理、经验池与阶段评估仍在 CPU。单环境的小网络未必因 GPU 而加速，这轮以实际日志的步/秒为准。
+
+每 100,000 步保存 `checkpoints/directional_gpu_1m/step_*.pt`，更新 `sac_directional_checkpoint.pt`，用相同的 10 个随机动作种子做阶段评估。阶段评估后恢复 CPU、CUDA、NumPy、Python 随机数状态；记录位于同目录的 `evaluation_*.json` 和 `evaluation_history.json`。`sac_directional_best.pt` 按成功次数优先、其次平均终点误差的规则保留最佳已评估阶段。它保存 Actor，不能据此恢复优化器和经验池。
+
+正式日志 `directional_training.log`，逐局记录和奖励分解 `directional_training_episodes.csv`，启动配置 `directional_training_config.json`；结束时生成每 10 局平均奖励图 `training_directional_rewards.png`。本轮奖励函数、GPU 接入、训练记录和评估配置恢复主要由 AI 助手完成。固定场景的阶段评估用于检查训练变化，不能代表任意初态或任意目标的成功率。
+
+## 历史原奖励长训练
+
+此前使用最初的 `-d_hand - 5*d_goal - 0.01*mean(action**2) + is_success`。新增惩罚的 `kz`、`kt`、`kv`、`kw`、`kf` 均为 0，接触力接口继续记录载荷。该轮使用 CPU 单线程、种子 42 和 400,000 环境步，网络与 SAC 更新沿用当时配置。
+
+每 40,000 步在 `checkpoints/original_reward_400k/` 保存阶段 Actor，并更新最新权重 `sac_original_long_checkpoint.pt`。已完成训练的阶段历史及 `sac_original_long_best.pt` 来自此前的一次均值评估；后续修改评估模式不会追溯替换这些历史权重。它们不是可恢复优化器和经验池的完整训练快照。
 
 长训练日志为 `original_long_training.log`，启动配置与旧权重校验值在 `original_long_training_config.json`，每 10 局平均奖励曲线在训练结束时保存为 `training_original_long_rewards.png`。此前平放训练的 `sac_flat_checkpoint.pt`、`training_flat_rewards.png` 和最初的 `sac_checkpoint.pt` 均保留。可通过 `--checkpoint` 显式选择历史权重。阶段记录主要由 AI 助手完成。
 
 ## 轻推奖励
 
-`env.py` 的 `_get_push_contact_load()` 读取机械臂 `link1`～`link8` 与方块之间各接触点的力大小并相加，排除桌面支撑力。`step()` 在每个物理子步读取一次，将超过 `self.fmax` 的部分取控制周期平均，奖励中加入 `-self.kf * mean_excess_force`。当前 `fmax=1 N`、`kf=0`，力惩罚关闭；此前对照的启用值为 `kf=0.01`。参数在环境的 `__init__()` 调整。
+`env.py` 的 `_get_contact_loads()` 同时保留机械臂 `link1`～`link8` 与方块各接触点力大小的和，排除桌面支撑力。`step()` 在每个物理子步读取一次，将超过 `self.fmax` 的部分取控制周期平均，奖励中加入 `-self.kf * mean_excess_force`。当前 `fmax=1 N`、`kf=0`，这一总力惩罚关闭；此前对照的启用值为 `kf=0.01`。本轮仅启用前述桌子接触和垂直下压两项。
 
 `step()` 返回的 `info` 包含本控制周期的 `push_force_peak_N`、`mean_excess_force_N` 和 `reward_force`。接触力只用于奖励和统计。该项是软惩罚，实际接触力可能超过阈值；关节驱动力矩上限及 CAN 真机控制没有在此修改。改变奖励后需要重新训练才能检验策略是否学会轻推。接触力接口及其接入主要由 AI 助手完成。
 

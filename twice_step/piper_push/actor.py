@@ -3,14 +3,22 @@ import torch.nn as nn
 
 
 class Actor_net(nn.Module):
-    def __init__(self, state_dimension, action_dimension):
+    def __init__(self, state_dimension, action_dimension, hidden_dims=(256,), activation="tanh"):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(state_dimension, 256),
-            nn.Tanh(),
-        )
-        self.mean_head = nn.Linear(256, action_dimension)
-        self.log_std_head = nn.Linear(256, action_dimension)
+        if not hidden_dims or any(not isinstance(width, int) or width <= 0 for width in hidden_dims):
+            raise ValueError("hidden_dims 须为非空的正整数序列")
+        activations = {"tanh": nn.Tanh, "relu": nn.ReLU}
+        if activation not in activations:
+            raise ValueError("activation 须为 tanh 或 relu")
+        layers = []
+        input_dimension = state_dimension
+        for width in hidden_dims:
+            layers.extend((nn.Linear(input_dimension, width), activations[activation]()))
+            input_dimension = width
+        self.net = nn.Sequential(*layers)
+        self.mean_head = nn.Linear(input_dimension, action_dimension)
+        self.log_std_head = nn.Linear(input_dimension, action_dimension)
+        # 本函数主要代码由 AI 助手完成。
 
     def forward(self, state):
         feature = self.net(state)

@@ -1,0 +1,195 @@
+{
+  "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/directional_gpu_1m/step_200000.pt",
+  "environment": "PiperPushEnv",
+  "action_mode": "stochastic",
+  "reward_config": {
+    "reward_mode": "directional",
+    "k_approach": 2.0,
+    "k_lateral": 2.0,
+    "k_wrong_side": 3.0,
+    "k_height": 2.0,
+    "k_progress": 20.0,
+    "push_height_offset": 0.013,
+    "kz": 0,
+    "kt": 0,
+    "kv": 0,
+    "kw": 0,
+    "fmax": 1,
+    "kf": 0
+  },
+  "num_episodes": 10,
+  "unique_initial_observations": 1,
+  "success_count": 0,
+  "success_rate": 0.0,
+  "mean_reward": -117.10361415425416,
+  "std_reward": 15.813242868058483,
+  "min_reward": -145.45867871633433,
+  "max_reward": -104.35958594098511,
+  "mean_final_distance_m": 0.036073676438232324,
+  "min_final_distance_m": 0.022484958913606055,
+  "max_final_distance_m": 0.0688432019461691,
+  "replay_episodes": [],
+  "visualized_episodes": [],
+  "episodes": [
+    {
+      "episode": 1,
+      "seed": 923312,
+      "reward": -105.9143418970733,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.031253768855202146,
+      "final_block_position_m": [
+        -0.008845938512908418,
+        0.20249449804828965,
+        0.0029914779617839166
+      ]
+    },
+    {
+      "episode": 2,
+      "seed": 131648,
+      "reward": -108.4797584200595,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.03158129649036918,
+      "final_block_position_m": [
+        -0.008777816128127693,
+        0.2047490548831953,
+        0.0029897172672321026
+      ]
+    },
+    {
+      "episode": 3,
+      "seed": 46885,
+      "reward": -107.13082478927808,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.026374268664963927,
+      "final_block_position_m": [
+        -0.01445707811335073,
+        0.20656971758177106,
+        0.0029837611611808756
+      ]
+    },
+    {
+      "episode": 4,
+      "seed": 939102,
+      "reward": -107.7791491371484,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.026635372378517246,
+      "final_block_position_m": [
+        -0.013910112498426146,
+        0.20536291263191,
+        0.002998115723087766
+      ]
+    },
+    {
+      "episode": 5,
+      "seed": 183353,
+      "reward": -145.45867871633433,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.06877255981842875,
+      "final_block_position_m": [
+        0.02840306221781455,
+        0.20711941452685195,
+        0.009832132830633396
+      ]
+    },
+    {
+      "episode": 6,
+      "seed": 325360,
+      "reward": -143.46502615219217,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.0688432019461691,
+      "final_block_position_m": [
+        0.028834940275409237,
+        0.20106651370448916,
+        0.011685846442552796
+      ]
+    },
+    {
+      "episode": 7,
+      "seed": 284197,
+      "reward": -104.35958594098511,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.022484958913606055,
+      "final_block_position_m": [
+        -0.018946044999607236,
+        0.20789331085084004,
+        0.0029744295941745384
+      ]
+    },
+    {
+      "episode": 8,
+      "seed": 324354,
+      "reward": -106.61852231859376,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.023665436780541192,
+      "final_block_position_m": [
+        -0.02045926844035801,
+        0.21334963325817619,
+        0.0029922313345101905
+      ]
+    },
+    {
+      "episode": 9,
+      "seed": 89748,
+      "reward": -108.37963294475266,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.028909393560712288,
+      "final_block_position_m": [
+        -0.011817189433620572,
+        0.20644066957914511,
+        0.002993490861859343
+      ]
+    },
+    {
+      "episode": 10,
+      "seed": 569868,
+      "reward": -133.45062122612413,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.03221650697381332,
+      "final_block_position_m": [
+        -0.014830488754169615,
+        0.2201096749163128,
+        0.0029914779617838685
+      ]
+    }
+  ]
+}

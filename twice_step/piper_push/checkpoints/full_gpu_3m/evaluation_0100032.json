@@ -1,0 +1,453 @@
+{
+  "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/full_gpu_3m/step_0100032.pt",
+  "environment": "PiperPushEnv",
+  "action_mode": "stochastic",
+  "reward_config": {
+    "reward_mode": "directional",
+    "k_approach": 2.0,
+    "k_lateral": 2.0,
+    "k_wrong_side": 3.0,
+    "k_height": 2.0,
+    "k_progress": 20.0,
+    "push_height_offset": 0.013,
+    "kz": 0.0,
+    "kt": 0.0,
+    "kv": 0.0,
+    "kw": 0.0,
+    "fmax": 1.0,
+    "kf": 0.0,
+    "table_force_free_N": 1.0,
+    "table_force_scale_N": 20.0,
+    "k_table_force": 0.2,
+    "block_down_force_free_N": 0.5,
+    "block_down_force_scale_N": 5.0,
+    "k_block_down_force": 0.2
+  },
+  "network_config": {
+    "actor_hidden_dims": [
+      512,
+      256,
+      256
+    ],
+    "critic_hidden_dims": [
+      512,
+      256,
+      256
+    ],
+    "activation": "relu"
+  },
+  "env_config": {
+    "randomize_reset": true,
+    "block_offset_min": 0.07,
+    "block_offset_max": 0.09,
+    "block_lateral_jitter": 0.01,
+    "joint_noise_deg": 5.0
+  },
+  "num_episodes": 10,
+  "unique_initial_observations": 10,
+  "success_count": 0,
+  "success_rate": 0.0,
+  "mean_reward": -241.4247941214058,
+  "std_reward": 38.29111620135542,
+  "min_reward": -321.47617949714726,
+  "max_reward": -185.92757256791185,
+  "mean_final_distance_m": 0.08118864858807724,
+  "min_final_distance_m": 0.06622644764641868,
+  "max_final_distance_m": 0.08873218403873646,
+  "replay_episodes": [],
+  "visualized_episodes": [],
+  "episodes": [
+    {
+      "episode": 1,
+      "seed": 923312,
+      "reward": -214.64936007976905,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.08873218403873646,
+      "final_block_position_m": [
+        0.0486922848831147,
+        0.1973393447242036,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "right"
+      },
+      "block_side": "right",
+      "initial_block_position_m": [
+        0.0486922848831147,
+        0.1973393447242036,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.570369790555924,
+        0.060770670242602604,
+        -0.05275113336676082,
+        0.008327631832089177,
+        0.2315088783880716,
+        0.027635024270682533
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 2,
+      "seed": 131648,
+      "reward": -261.2648594560283,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.08113302703167173,
+      "final_block_position_m": [
+        -0.12104328029196043,
+        0.2038150746835042,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "left"
+      },
+      "block_side": "left",
+      "initial_block_position_m": [
+        -0.12104328029196043,
+        0.2038150746835042,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.51392336517514,
+        0.03887541426229215,
+        -0.026751300089231683,
+        0.054222238857639854,
+        0.2955721827482223,
+        -0.014891629481675736
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 3,
+      "seed": 46885,
+      "reward": -272.0251196752082,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.07122510174745879,
+      "final_block_position_m": [
+        -0.03493394668815437,
+        0.2710447058040034,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "up"
+      },
+      "block_side": "up",
+      "initial_block_position_m": [
+        -0.03493394668815437,
+        0.2710447058040034,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.542966386989127,
+        0.0865708484430928,
+        -0.03803991427980049,
+        0.033754423077453716,
+        0.23934326199053974,
+        0.04048357396248859
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 4,
+      "seed": 939102,
+      "reward": -185.92757256791185,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.08552913456992152,
+      "final_block_position_m": [
+        -0.007418188818144212,
+        0.12091992387213048,
+        0.002991477961813988
+      ],
+      "reset_options": {
+        "block_side": "down"
+      },
+      "block_side": "down",
+      "initial_block_position_m": [
+        -0.03149226324447581,
+        0.11599859549511168,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5291322435187604,
+        0.05561645016606151,
+        -0.07841689855359567,
+        0.06816933703347794,
+        0.24344953505862402,
+        0.028776931105549616
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 13.092640639570721,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.22093745085537245
+    },
+    {
+      "episode": 5,
+      "seed": 183353,
+      "reward": -233.0831685074678,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.0877856860687956,
+      "final_block_position_m": [
+        0.04733339503561477,
+        0.20889970730543386,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "right"
+      },
+      "block_side": "right",
+      "initial_block_position_m": [
+        0.04733339503561477,
+        0.20889970730543386,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5312921467415617,
+        0.07294022902158068,
+        -0.06185333637362654,
+        -0.061113175485870905,
+        0.28725845654325677,
+        0.05662163156573116
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 6,
+      "seed": 325360,
+      "reward": -264.3255093005921,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.0835640671762807,
+      "final_block_position_m": [
+        -0.12309085755178129,
+        0.19111953186191474,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "left"
+      },
+      "block_side": "left",
+      "initial_block_position_m": [
+        -0.12309085755178129,
+        0.19111953186191474,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5446201939716333,
+        0.08219240778629351,
+        -0.0709202079559337,
+        -0.041319505580915045,
+        0.16202701166254915,
+        0.05418979680109964
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 7,
+      "seed": 284197,
+      "reward": -321.47617949714726,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.08780276240005862,
+      "final_block_position_m": [
+        -0.04136836574235981,
+        0.2877920990766042,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "up"
+      },
+      "block_side": "up",
+      "initial_block_position_m": [
+        -0.04136836574235981,
+        0.2877920990766042,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.52710309872391,
+        0.044383074143526484,
+        -0.08136972600883334,
+        -0.0778178383922572,
+        0.2513550050468095,
+        0.060322165836542985
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 8,
+      "seed": 324354,
+      "reward": -205.34313117933385,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.06622644764641868,
+      "final_block_position_m": [
+        -0.05166762992715473,
+        0.13480944255686414,
+        0.012991478669589074
+      ],
+      "reset_options": {
+        "block_side": "down"
+      },
+      "block_side": "down",
+      "initial_block_position_m": [
+        -0.04043814731674923,
+        0.11982082538723703,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.6264790652504657,
+        0.08506679740459597,
+        -0.060012455695070896,
+        0.06305857855923064,
+        0.22972903605509992,
+        0.06791589747926763
+      ],
+      "table_force_peak_N": 371.6348143011033,
+      "block_down_force_peak_N": 59.20535156237102,
+      "mean_table_force_N": 165.83416594660486,
+      "mean_block_down_force_N": 3.3977318050725014
+    },
+    {
+      "episode": 9,
+      "seed": 89748,
+      "reward": -207.16320867161969,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.08244877194119853,
+      "final_block_position_m": [
+        0.04244593962423101,
+        0.1993166010759286,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "right"
+      },
+      "block_side": "right",
+      "initial_block_position_m": [
+        0.04244593962423101,
+        0.1993166010759286,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5330425613759602,
+        0.019304164136988187,
+        -0.07318891043616846,
+        -0.09795215824943877,
+        0.2935600375823435,
+        0.025630108433169922
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    },
+    {
+      "episode": 10,
+      "seed": 569868,
+      "reward": -248.98983227897938,
+      "steps": 300,
+      "success": false,
+      "fallen": false,
+      "terminated": false,
+      "truncated": true,
+      "final_distance_m": 0.07743930326023189,
+      "final_block_position_m": [
+        -0.11739547618359372,
+        0.20260498670724836,
+        0.0029914779620342728
+      ],
+      "reset_options": {
+        "block_side": "left"
+      },
+      "block_side": "left",
+      "initial_block_position_m": [
+        -0.11739547618359372,
+        0.20260498670724836,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.6525659161528625,
+        0.08608281932892471,
+        -0.028939970911315303,
+        0.06915646458186597,
+        0.2964222451245674,
+        0.1459617480403344
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 0.0,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.0
+    }
+  ],
+  "direction_results": {
+    "right": {
+      "num_episodes": 3,
+      "success_count": 0,
+      "success_rate": 0.0
+    },
+    "left": {
+      "num_episodes": 3,
+      "success_count": 0,
+      "success_rate": 0.0
+    },
+    "up": {
+      "num_episodes": 2,
+      "success_count": 0,
+      "success_rate": 0.0
+    },
+    "down": {
+      "num_episodes": 2,
+      "success_count": 0,
+      "success_rate": 0.0
+    }
+  }
+}

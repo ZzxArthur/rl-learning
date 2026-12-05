@@ -32,7 +32,7 @@ BASE_TO_LEFT_M = (0.72 + (TABLE_LENGTH_M - 0.615)) / 2
 TABLE_INWARD_YAW_DEG = 90.0  # 照片中夹爪朝桌内、肘部朝桌外，对应基座 +Y 指向桌内。
 
 
-def build_scene(use_recorded_start=True):
+def build_scene(use_recorded_start=True, distance_sensors=False):
     directory = Path(__file__).resolve().parent
     spec = mujoco.MjSpec.from_file(str(directory.parents[1] / "assets/agilex_piper/scene.xml"))
     add_workbench(
@@ -86,6 +86,14 @@ def build_scene(use_recorded_start=True):
         size=[GOAL_HALF_SIZE_M, GOAL_HALF_SIZE_M, 0.0005],
         rgba=[0.1, 0.8, 0.2, 0.45],
     )
+    if distance_sensors:
+        # GPU 的同类传感器直接计算凸几何距离，不用点距离近似手指外形。
+        for finger in (7, 8):
+            spec.add_sensor(
+                name=f"finger{finger}_block_distance", type=mujoco.mjtSensor.mjSENS_GEOMDIST,
+                objtype=mujoco.mjtObj.mjOBJ_GEOM, objname=f"link{finger}_contact_mesh",
+                reftype=mujoco.mjtObj.mjOBJ_GEOM, refname="push_block_collision", cutoff=1.0,
+            )
     model = spec.compile()
     data = mujoco.MjData(model)
     mujoco.mj_resetDataKeyframe(model, data, model.key("home").id)
