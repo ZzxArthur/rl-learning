@@ -60,6 +60,8 @@ class PiperPushEnv(gym.Env):
         # 当前夹爪直立推块时，TCP 比方块中心高约 13 mm，手指才能贴近桌面。
         self.push_height_offset = 0.013
         self.reward_terms = {}
+        self.record_contact_forces = False
+        self.contact_force_trace = []
 
         self.kz = 0
         self.kt = 0
@@ -96,6 +98,7 @@ class PiperPushEnv(gym.Env):
         self.steps = 0
         self.success_steps = 0
         self.reward_terms = {}
+        self.contact_force_trace = []
         block_side = "fixed"
         if self.randomize_reset:
             side_names = ("right", "left", "up", "down")
@@ -260,9 +263,17 @@ class PiperPushEnv(gym.Env):
         table_force_sum = block_down_force_sum = 0.0
         table_force_peak = block_down_force_peak = 0.0
         table_force_cost_sum = block_down_force_cost_sum = 0.0
+        if self.record_contact_forces:
+            self.contact_force_trace = []
         for _ in range(self.frame_skip):
             mujoco.mj_step(self.model, self.data)
             contact_load, table_force, block_down_force = self._get_contact_loads()
+            if self.record_contact_forces:
+                self.contact_force_trace.append({
+                    "time_s": float(self.data.time), "push_force_N": contact_load,
+                    "table_force_N": table_force, "block_down_force_N": block_down_force,
+                })
+                # 本段可选子步力记录由 AI 助手完成，不改变控制或奖励。
             force_excess_sum += max(0.0, contact_load - self.fmax)
             push_force_peak = max(push_force_peak, contact_load)
             table_force_sum += table_force

@@ -1,0 +1,40 @@
+{
+  "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/push_return_gpu_3m/final.pt",
+  "evaluation_seed": 20261207,
+  "same_initial_joints_count": 10,
+  "groups": {
+    "baseline": {
+      "success_count": 10,
+      "push_success_count": 10,
+      "mean_distance_mm": 7.475178076077534,
+      "mean_success_distance_mm": 7.475178076077533,
+      "mean_reward": 38.046641114873005,
+      "max_down_force_N": 29.93825938731457,
+      "max_table_force_N": 9.75347154995454,
+      "visualized": [],
+      "failures": []
+    },
+    "larger": {
+      "success_count": 10,
+      "push_success_count": 10,
+      "mean_distance_mm": 9.36051856723881,
+      "mean_success_distance_mm": 9.36051856723881,
+      "mean_reward": 30.513360913550535,
+      "max_down_force_N": 24.219030573572514,
+      "max_table_force_N": 19.253367636147285,
+      "visualized": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "failures": []
+    }
+  }
+}

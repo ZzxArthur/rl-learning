@@ -1,0 +1,18 @@
+{
+  "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/push_return_gpu_3m/final.pt",
+  "sha256": "bf187bec818056dff97b58ba55319def8172f592f0e784ad42fff7faff7724d3",
+  "evaluation_seed": 20261207,
+  "num_episodes": 10,
+  "action_mode": "stochastic",
+  "baseline": {
+    "block_offset_min": 0.07,
+    "block_offset_max": 0.09,
+    "block_lateral_jitter": 0.01
+  },
+  "larger": {
+    "block_offset_min": 0.04,
+    "block_offset_max": 0.12,
+    "block_lateral_jitter": 0.02
+  },
+  "joint_noise_deg_unchanged": 5.0
+}

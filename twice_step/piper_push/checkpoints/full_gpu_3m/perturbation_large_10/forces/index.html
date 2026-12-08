@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiPER Push 逐局力分析</title><style>
+body{font:16px system-ui,sans-serif;max-width:1450px;margin:24px auto;padding:0 20px;color:#172126;background:#fff}
+h1{font-size:28px} p{line-height:1.6} table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid #ccd2d6;text-align:right}th:first-child,td:first-child{text-align:left}
+img{display:block;width:100%;height:auto;margin:16px 0} select{padding:8px;font-size:16px}a{color:#075e8b}
+.note{padding:12px 16px;background:#fff3df;border-left:4px solid #9d4300}code{overflow-wrap:anywhere}
+</style><h1>PiPER Push：每局是否超过奖励力阈值</h1>
+<p class="note">碰桌载荷开始惩罚阈值 1 N，封顶点 21 N；
+向下压块力开始惩罚阈值 0.5 N，封顶点 5.5 N。
+这些是训练奖励参数，不是官方物理安全限值，也不是实际限力。全部曲线保留原始物理子步，未平滑或删峰。</p>
+<p>来源：<code>/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/full_gpu_3m/perturbation_large_10/evaluation.json</code><br>
+权重：<code>/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/full_gpu_3m/best.pt</code><br>
+<a href="force_summary.csv">下载逐局指标 CSV</a> · <a href="force_summary.json">完整指标与数据来源</a></p>
+<h2>逐局检查</h2><label for="episode">选择回合：</label><select id="episode" onchange="document.getElementById('detail').src=this.value"><option value="force_episode_01.png">第 1 局 · right · seed 70720</option><option value="force_episode_02.png">第 2 局 · left · seed 586704</option><option value="force_episode_03.png">第 3 局 · up · seed 894634</option><option value="force_episode_04.png">第 4 局 · down · seed 230363</option><option value="force_episode_05.png">第 5 局 · right · seed 129402</option><option value="force_episode_06.png">第 6 局 · left · seed 476739</option><option value="force_episode_07.png">第 7 局 · up · seed 196768</option><option value="force_episode_08.png">第 8 局 · down · seed 540616</option><option value="force_episode_09.png">第 9 局 · right · seed 964569</option><option value="force_episode_10.png">第 10 局 · left · seed 847288</option></select>
+<img id="detail" src="force_episode_01.png" alt="所选回合的碰桌力与向下压块力；橙色填充为超阈，灰色为最后0.4秒">
+<h2>逐局数值</h2><p>力单位均为 N。超阈比例按全部物理采样点计算；最后0.4秒用于检查结束前是否持续压块。</p>
+<table><thead><tr><th>局</th><th>方块侧</th><th>种子</th><th>碰桌峰值</th><th>碰桌超阈</th>
+<th>下压峰值</th><th>下压超阈</th><th>末0.4秒下压均值</th><th>末0.4秒下压峰值</th><th>末0.4秒超阈</th></tr></thead>
+<tbody><tr><td><a href="force_episode_01.png">1</a></td><td>right</td><td>70720</td><td>0.00</td><td>0.0%</td><td>11.84</td><td>43.5%</td><td>1.20</td><td>2.03</td><td>97.0%</td></tr><tr><td><a href="force_episode_02.png">2</a></td><td>left</td><td>586704</td><td>0.00</td><td>0.0%</td><td>11.89</td><td>24.6%</td><td>0.88</td><td>2.17</td><td>70.0%</td></tr><tr><td><a href="force_episode_03.png">3</a></td><td>up</td><td>894634</td><td>0.00</td><td>0.0%</td><td>28.46</td><td>60.2%</td><td>0.91</td><td>2.31</td><td>68.5%</td></tr><tr><td><a href="force_episode_04.png">4</a></td><td>down</td><td>230363</td><td>0.00</td><td>0.0%</td><td>13.46</td><td>46.0%</td><td>3.95</td><td>4.80</td><td>100.0%</td></tr><tr><td><a href="force_episode_05.png">5</a></td><td>right</td><td>129402</td><td>0.00</td><td>0.0%</td><td>17.66</td><td>39.0%</td><td>1.52</td><td>3.01</td><td>97.0%</td></tr><tr><td><a href="force_episode_06.png">6</a></td><td>left</td><td>476739</td><td>0.00</td><td>0.0%</td><td>17.73</td><td>20.1%</td><td>1.00</td><td>3.20</td><td>63.5%</td></tr><tr><td><a href="force_episode_07.png">7</a></td><td>up</td><td>196768</td><td>0.00</td><td>0.0%</td><td>16.00</td><td>40.3%</td><td>4.44</td><td>6.64</td><td>100.0%</td></tr><tr><td><a href="force_episode_08.png">8</a></td><td>down</td><td>540616</td><td>0.00</td><td>0.0%</td><td>7.73</td><td>14.8%</td><td>0.32</td><td>0.84</td><td>28.5%</td></tr><tr><td><a href="force_episode_09.png">9</a></td><td>right</td><td>964569</td><td>0.00</td><td>0.0%</td><td>9.37</td><td>39.6%</td><td>2.43</td><td>3.92</td><td>100.0%</td></tr><tr><td><a href="force_episode_10.png">10</a></td><td>left</td><td>847288</td><td>0.00</td><td>0.0%</td><td>14.82</td><td>68.1%</td><td>4.89</td><td>7.01</td><td>100.0%</td></tr></tbody></table><h2>全部回合总览</h2><a href="force_overview_01_05.png"><img src="force_overview_01_05.png" alt="逐局碰桌力与压块力原始曲线总览"></a><a href="force_overview_06_10.png"><img src="force_overview_06_10.png" alt="逐局碰桌力与压块力原始曲线总览"></a>
+<p><a href="README.md">本轮诊断与复现说明</a>。制图过程参考 Scientific Agent Skills 的 scientific-visualization：
+Kassis, T., Agarwal, V., He, Y., Patel, D., &amp; Brueckner, A. M. (2026).
+<a href="https://doi.org/10.48550/arXiv.2609.00065">Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents</a>。
+数值结论来自本地仿真记录，不来自该文献。</p>
+</html>

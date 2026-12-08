@@ -17,26 +17,37 @@ from scene import TABLETOP_Z_M
 
 @torch.inference_mode()
 def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
-             deterministic=False, output_path=None):
+             deterministic=False, output_path=None, reference_path=None,
+             record_forces=False, env_config_overrides=None):
     if not 1 <= num_episodes <= 1_000_000:
         raise ValueError("评估局数须在 1 到 1000000 之间")
     if not 0 <= num_visualize <= num_episodes:
         raise ValueError("可视化局数须在 0 到评估局数之间")
 
+    reference = None
+    if reference_path is not None:
+        reference = json.loads(Path(reference_path).read_text(encoding="utf-8"))
+        if len(reference["episodes"]) != num_episodes:
+            raise ValueError("指定局数须与参考评估的回合数一致")
+        if model_path is None:
+            model_path = reference["checkpoint"]
+        deterministic = reference["action_mode"] == "tanh(mean)"
     torch.set_num_threads(1)
     if model_path is None:
-        model_path = Path(__file__).with_name("sac_contact_randomized_best.pt")
-        if not model_path.exists():
-            model_path = Path(__file__).with_name("sac_directional_best.pt")
+        model_path = Path(__file__).resolve().parent / "checkpoints/full_gpu_3m/best.pt"
     else:
         model_path = Path(model_path)
     checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
     reward_config = checkpoint.get("reward_config", {})
-    env_config = checkpoint.get("env_config", {})
+    training_env_config = checkpoint.get("env_config", {})
+    reference_env_config = reference.get("env_config", {}) if reference else {}
+    env_config = {**training_env_config, **reference_env_config,
+                  **(env_config_overrides or {})}
     env = PiperPushEnv(reward_mode=reward_config.get("reward_mode", "original"), **env_config)
     for key in env.REWARD_CONFIG_KEYS:
         if key in reward_config:
             setattr(env, key, reward_config[key])
+    env.record_contact_forces = record_forces
     dimensions = (env.observation_space.shape[0], env.action_space.shape[0])
     if dimensions != (checkpoint["state_dimension"], checkpoint["action_dimension"]):
         raise ValueError(f"权重维度与当前环境不一致，环境维度为 {dimensions}")
@@ -49,7 +60,8 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
     actor.load_state_dict(checkpoint["model_state_dict"])
     actor.eval()
 
-    seeds = random.sample(range(1_000_000), num_episodes)
+    seeds = ([episode["seed"] for episode in reference["episodes"]] if reference
+             else random.sample(range(1_000_000), num_episodes))
     replay_indices = set(random.sample(range(num_episodes), num_visualize)) if render else set()
     records = []
     replays = []
@@ -60,12 +72,16 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
     randomized_reset = env_config.get("randomize_reset", False)
     sides = ("right", "left", "up", "down")
     if randomized_reset:
-        print("目标固定，方块在目标四侧均衡采样，机械臂初态按保存配置扰动。", flush=True)
+        print("目标固定，方块在目标四侧均衡采样。", flush=True)
+        print(f"方块距目标 {env.block_offset_min * 100:g}–{env.block_offset_max * 100:g} cm，"
+              f"切向偏移 ±{env.block_lateral_jitter * 100:g} cm；"
+              f"关节候选扰动 ±{env.joint_noise_deg:g}°（受关节限位和初始穿入检查约束）。", flush=True)
     else:
         print("当前采用固定起点、方块及目标，统计用于固定场景重复评估。", flush=True)
 
     for episode, seed in enumerate(seeds):
-        reset_options = {"block_side": sides[episode % len(sides)]} if randomized_reset else None
+        reset_options = (reference["episodes"][episode]["reset_options"] if reference else
+                         {"block_side": sides[episode % len(sides)]} if randomized_reset else None)
         observation, reset_info = env.reset(seed=seed, options=reset_options)
         initial_block_position = np.asarray(reset_info.get(
             "initial_block_position", env.data.body("push_block").xpos
@@ -80,6 +96,7 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
         actions = []
         force_peaks = {}
         force_sums = {}
+        force_trace, control_trace = [], []
         while True:
             state_tensor = torch.as_tensor(observation, dtype=torch.float32).unsqueeze(0)
             if deterministic:
@@ -91,6 +108,24 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
                 actions.append(action.copy())
             observation, reward, terminated, truncated, info = env.step(action)
             total_reward += float(reward)
+            if record_forces:
+                force_trace.extend(env.contact_force_trace)
+                control_trace.append({
+                    "step": env.steps, "time_s": float(env.data.time),
+                    "distance_m": float(np.linalg.norm(
+                        env.data.body("push_block").xpos[:2] - env.goal_position[:2])),
+                    "joint_qpos_rad": env.data.qpos[:6].tolist(),
+                    "joint_target_rad": env.data.ctrl[:6].tolist(),
+                    "push_point_position_m": env.data.site("push_point").xpos.tolist(),
+                    "block_position_m": env.data.body("push_block").xpos.tolist(),
+                    "success_steps": env.success_steps,
+                    **{key: float(info[key]) for key in (
+                        "joint_tracking_error_rad", "actuator_torque_norm_Nm",
+                        "joint_speed_norm_rad_s", "mean_table_force_N",
+                        "mean_block_down_force_N", "reward_table_force",
+                        "reward_block_down_force",
+                    )},
+                })
             for key in ("table_force_peak_N", "block_down_force_peak_N"):
                 if key in info:
                     force_peaks[key] = max(force_peaks.get(key, 0.0), float(info[key]))
@@ -118,6 +153,16 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
             **force_peaks,
             **{key: value / env.steps for key, value in force_sums.items()},
         }
+        if record_forces:
+            record.update(force_trace=force_trace, control_trace=control_trace)
+        if reference:
+            previous = reference["episodes"][episode]
+            record["reference_check"] = {
+                "steps_match": env.steps == previous["steps"],
+                "reward_difference": total_reward - previous["reward"],
+                "distance_difference_m": distance - previous["final_distance_m"],
+                "success_match": success == previous["success"],
+            }
         records.append(record)
         if episode in replay_indices:
             replays.append((record, actions))
@@ -134,6 +179,8 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
         "reward_config": {key: getattr(env, key) for key in env.REWARD_CONFIG_KEYS},
         "network_config": network_config,
         "env_config": env_config,
+        "training_env_config": training_env_config,
+        "env_config_overrides": env_config_overrides or {},
         "num_episodes": num_episodes, "unique_initial_observations": initial_state_count,
         "success_count": success_count, "success_rate": success_count / num_episodes,
         "mean_reward": float(rewards.mean()), "std_reward": float(rewards.std()),
@@ -144,6 +191,17 @@ def evaluate(model_path=None, num_episodes=10, num_visualize=5, render=True,
         "replay_episodes": [record["episode"] for record, _ in replays],
         "visualized_episodes": [], "episodes": records,
     }
+    if record_forces:
+        result["force_recording"] = {
+            "sample_period_s": float(env.model.opt.timestep),
+            "control_period_s": float(env.model.opt.timestep * env.frame_skip),
+            "success_hold_s": float(env.success_hold_steps * env.frame_skip * env.model.opt.timestep),
+            "force_units": "N", "backend": "CPU MuJoCo",
+            "sample_phase": "after each mj_step; before final mj_forward, as used by reward",
+            "threshold_semantics": "reward free allowance; not an official or physical safety limit",
+        }
+    if reference_path is not None:
+        result["reference_evaluation"] = str(Path(reference_path).resolve())
     if randomized_reset:
         result["direction_results"] = {}
         for side in sides:
@@ -219,10 +277,20 @@ if __name__ == "__main__":
                       help="使用 tanh(mean) 均值动作")
     parser.set_defaults(deterministic=False)
     parser.add_argument("--output", type=Path, help="将评测记录写入指定文件")
+    parser.add_argument("--reference", type=Path, help="复用已有评估的初态配置、种子、方向及动作采样方式")
+    parser.add_argument("--record-forces", action="store_true", help="记录每个物理子步的接触力及每步控制状态")
+    parser.add_argument("--joint-noise-deg", type=float, help="覆盖评估的初始关节候选扰动幅度（度）")
+    parser.add_argument("--block-offset-min", type=float, help="覆盖方块距目标的最小径向偏移（米）")
+    parser.add_argument("--block-offset-max", type=float, help="覆盖方块距目标的最大径向偏移（米）")
+    parser.add_argument("--block-lateral-jitter", type=float, help="覆盖方块切向偏移的正负幅度（米）")
     args = parser.parse_args()
+    env_overrides = {key: getattr(args, key) for key in (
+        "joint_noise_deg", "block_offset_min", "block_offset_max", "block_lateral_jitter"
+    ) if getattr(args, key) is not None}
     evaluate(args.checkpoint, args.num_episodes, args.num_visualize,
              render=not args.no_render, deterministic=args.deterministic,
-             output_path=args.output)
+             output_path=args.output, reference_path=args.reference,
+             record_forces=args.record_forces, env_config_overrides=env_overrides)
 
 
 # 本文件主要代码由 AI 助手完成。

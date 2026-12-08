@@ -1,0 +1,465 @@
+{
+  "checkpoint": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/full_gpu_3m/best.pt",
+  "environment": "PiperPushEnv",
+  "action_mode": "stochastic",
+  "reward_config": {
+    "reward_mode": "directional",
+    "k_approach": 2.0,
+    "k_lateral": 2.0,
+    "k_wrong_side": 3.0,
+    "k_height": 2.0,
+    "k_progress": 20.0,
+    "push_height_offset": 0.013,
+    "kz": 0.0,
+    "kt": 0.0,
+    "kv": 0.0,
+    "kw": 0.0,
+    "fmax": 1.0,
+    "kf": 0.0,
+    "table_force_free_N": 1.0,
+    "table_force_scale_N": 20.0,
+    "k_table_force": 0.2,
+    "block_down_force_free_N": 0.5,
+    "block_down_force_scale_N": 5.0,
+    "k_block_down_force": 0.2
+  },
+  "network_config": {
+    "actor_hidden_dims": [
+      512,
+      256,
+      256
+    ],
+    "critic_hidden_dims": [
+      512,
+      256,
+      256
+    ],
+    "activation": "relu"
+  },
+  "env_config": {
+    "randomize_reset": true,
+    "block_offset_min": 0.07,
+    "block_offset_max": 0.09,
+    "block_lateral_jitter": 0.01,
+    "joint_noise_deg": 5.0
+  },
+  "num_episodes": 10,
+  "unique_initial_observations": 10,
+  "success_count": 10,
+  "success_rate": 1.0,
+  "mean_reward": -23.232634615191085,
+  "std_reward": 32.30348999028183,
+  "min_reward": -83.6972832515727,
+  "max_reward": 14.484816037501266,
+  "mean_final_distance_m": 0.010888384963769818,
+  "min_final_distance_m": 0.004240896319846221,
+  "max_final_distance_m": 0.014798927699054948,
+  "replay_episodes": [
+    3,
+    5,
+    6,
+    7,
+    10
+  ],
+  "visualized_episodes": [
+    3,
+    5,
+    6,
+    7,
+    10
+  ],
+  "episodes": [
+    {
+      "episode": 1,
+      "seed": 70720,
+      "reward": -15.578058187425603,
+      "steps": 112,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.009618396512548054,
+      "final_block_position_m": [
+        -0.037279896501026644,
+        0.20922575679429442,
+        0.0029956563844205125
+      ],
+      "reset_options": {
+        "block_side": "right"
+      },
+      "block_side": "right",
+      "initial_block_position_m": [
+        0.0462348751904526,
+        0.20326736362123293,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.6423426298182566,
+        0.08125621299158707,
+        -0.019880606648938662,
+        -0.06833964116627775,
+        0.31495427441973256,
+        0.04157439528609606
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 10.316728972185189,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.2994422693217357
+    },
+    {
+      "episode": 2,
+      "seed": 586704,
+      "reward": 14.484816037501266,
+      "steps": 231,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.006432061148275274,
+      "final_block_position_m": [
+        -0.03524387705611547,
+        0.20433020844276664,
+        0.002938039936170561
+      ],
+      "reset_options": {
+        "block_side": "left"
+      },
+      "block_side": "left",
+      "initial_block_position_m": [
+        -0.12410524909743967,
+        0.1980233239722831,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.6093137385508027,
+        0.07095383280728251,
+        -0.08328542254649907,
+        -0.06189913379213548,
+        0.22169374959873006,
+        0.11742023444122966
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 16.586077666769288,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 1.6037101509678837
+    },
+    {
+      "episode": 3,
+      "seed": 894634,
+      "reward": -23.58609190803122,
+      "steps": 229,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.00788696371506088,
+      "final_block_position_m": [
+        -0.04388228624490314,
+        0.2068652785926955,
+        0.002948460562145797
+      ],
+      "reset_options": {
+        "block_side": "up"
+      },
+      "block_side": "up",
+      "initial_block_position_m": [
+        -0.0472063867909513,
+        0.2761225037018201,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5711865954422013,
+        0.006434350068166418,
+        -0.024202874011686207,
+        -0.08421687142325254,
+        0.21115929006345419,
+        0.13888868948829308
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 28.814170029289716,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 1.7747331665091757
+    },
+    {
+      "episode": 4,
+      "seed": 230363,
+      "reward": 2.384508623123213,
+      "steps": 159,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.014798927699054948,
+      "final_block_position_m": [
+        -0.054756292909569314,
+        0.1988774668785064,
+        0.0029914779617839457
+      ],
+      "reset_options": {
+        "block_side": "down"
+      },
+      "block_side": "down",
+      "initial_block_position_m": [
+        -0.03274343841120343,
+        0.1256725515065638,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.6453529930207489,
+        0.01379356492372968,
+        -0.03686685786913745,
+        -0.00915692209465839,
+        0.20077563313286445,
+        0.12118871429662777
+      ],
+      "table_force_peak_N": 10.294762239354398,
+      "block_down_force_peak_N": 12.846568206248921,
+      "mean_table_force_N": 0.058654576753170755,
+      "mean_block_down_force_N": 0.5324646744391929
+    },
+    {
+      "episode": 5,
+      "seed": 129402,
+      "reward": -26.262195565382637,
+      "steps": 111,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.013850912467667465,
+      "final_block_position_m": [
+        -0.03763537689882959,
+        0.21364757611359605,
+        0.0029603324496967854
+      ],
+      "reset_options": {
+        "block_side": "right"
+      },
+      "block_side": "right",
+      "initial_block_position_m": [
+        0.045907291758098566,
+        0.2072408640630065,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5791269628820865,
+        0.023110145862346377,
+        -0.028802215543086193,
+        0.01724901917025122,
+        0.27007416610303203,
+        0.09881110244085692
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 6.4386767209492,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.15373037949733948
+    },
+    {
+      "episode": 6,
+      "seed": 476739,
+      "reward": -67.57082988969,
+      "steps": 189,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.012639387729798189,
+      "final_block_position_m": [
+        -0.04202266608676941,
+        0.2124764956652742,
+        0.0029690686342562105
+      ],
+      "reset_options": {
+        "block_side": "left"
+      },
+      "block_side": "left",
+      "initial_block_position_m": [
+        -0.12430872671715187,
+        0.20282450920597483,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.529403594600054,
+        0.04542677753653034,
+        -0.048348243377098664,
+        -0.08047855716425535,
+        0.21658684223255864,
+        -0.015482874764720598
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 13.060391182192598,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.7383600354403425
+    },
+    {
+      "episode": 7,
+      "seed": 196768,
+      "reward": -48.97338518634579,
+      "steps": 194,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.004240896319846221,
+      "final_block_position_m": [
+        -0.0377525813449776,
+        0.20359643031139804,
+        0.0032266770111764424
+      ],
+      "reset_options": {
+        "block_side": "up"
+      },
+      "block_side": "up",
+      "initial_block_position_m": [
+        -0.03474517306187864,
+        0.28014127013267126,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5433856194513333,
+        0.0021354354771870427,
+        -0.0443380741556174,
+        -0.04157382171284929,
+        0.20636843888020812,
+        -0.007790476148788422
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 21.71790041141006,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 2.6437009385862034
+    },
+    {
+      "episode": 8,
+      "seed": 540616,
+      "reward": 11.657962461259178,
+      "steps": 152,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.014540978360409735,
+      "final_block_position_m": [
+        -0.054154497419969895,
+        0.20333020336705881,
+        0.002991477961783909
+      ],
+      "reset_options": {
+        "block_side": "down"
+      },
+      "block_side": "down",
+      "initial_block_position_m": [
+        -0.042772432755835005,
+        0.12683637912261306,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.6195706859335788,
+        0.08641946523803634,
+        -0.07158827381734525,
+        -0.06810080207689337,
+        0.23087687278014837,
+        0.05182116508431689
+      ],
+      "table_force_peak_N": 13.81940637089775,
+      "block_down_force_peak_N": 14.941569124988256,
+      "mean_table_force_N": 0.08481591846867281,
+      "mean_block_down_force_N": 0.37608439147619566
+    },
+    {
+      "episode": 9,
+      "seed": 964569,
+      "reward": 4.814210714653446,
+      "steps": 164,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.013681853347125897,
+      "final_block_position_m": [
+        -0.0459575671731204,
+        0.2123166758660776,
+        0.002991477961783932
+      ],
+      "reset_options": {
+        "block_side": "right"
+      },
+      "block_side": "right",
+      "initial_block_position_m": [
+        0.04146525499677819,
+        0.20683883412659845,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.5333351172723455,
+        0.03631019666364073,
+        -0.0021713673880045664,
+        0.01725925392101954,
+        0.3204804165934855,
+        0.013910334789166479
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 9.154489075154586,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 0.2857591710614038
+    },
+    {
+      "episode": 10,
+      "seed": 847288,
+      "reward": -83.6972832515727,
+      "steps": 273,
+      "success": true,
+      "fallen": false,
+      "terminated": true,
+      "truncated": false,
+      "final_distance_m": 0.011193472337911518,
+      "final_block_position_m": [
+        -0.035368469718812315,
+        0.2101903263065533,
+        0.00289761248611753
+      ],
+      "reset_options": {
+        "block_side": "left"
+      },
+      "block_side": "left",
+      "initial_block_position_m": [
+        -0.11753156400029593,
+        0.19920591271142432,
+        0.002999999999999999
+      ],
+      "initial_joint_qpos_rad": [
+        1.552618938679292,
+        0.01163146364721996,
+        -0.064567050580023,
+        0.03882987691924156,
+        0.2057971774750053,
+        0.13053182000538582
+      ],
+      "table_force_peak_N": 0.0,
+      "block_down_force_peak_N": 15.19672607118573,
+      "mean_table_force_N": 0.0,
+      "mean_block_down_force_N": 2.3137292787475694
+    }
+  ],
+  "direction_results": {
+    "right": {
+      "num_episodes": 3,
+      "success_count": 3,
+      "success_rate": 1.0
+    },
+    "left": {
+      "num_episodes": 3,
+      "success_count": 3,
+      "success_rate": 1.0
+    },
+    "up": {
+      "num_episodes": 2,
+      "success_count": 2,
+      "success_rate": 1.0
+    },
+    "down": {
+      "num_episodes": 2,
+      "success_count": 2,
+      "success_rate": 1.0
+    }
+  }
+}

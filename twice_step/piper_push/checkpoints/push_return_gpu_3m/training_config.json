@@ -1,0 +1,106 @@
+{
+  "training": {
+    "seed": 42,
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "backend": "mujoco_warp",
+    "num_envs": 64,
+    "requested_num_steps": 3000000,
+    "num_steps": 3000000,
+    "requested_warmup_steps": 5000,
+    "warmup_steps": 5056,
+    "batch_size": 256,
+    "capacity": 300000,
+    "gradient_steps": 64,
+    "update_to_data_ratio_after_warmup": 1.0,
+    "replay_sampling": "uniform_with_replacement",
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "alpha_lr": 0.0003,
+    "initial_alpha": 0.2,
+    "target_entropy": -6.0,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "checkpoint_interval": 100000,
+    "evaluation_seed": 20261206,
+    "evaluation_backend": "CPU MuJoCo",
+    "evaluation_enabled": true,
+    "network": {
+      "actor_hidden_dims": [
+        512,
+        256,
+        256
+      ],
+      "critic_hidden_dims": [
+        512,
+        256,
+        256
+      ],
+      "activation": "relu"
+    },
+    "distribution_parameter_validation": false,
+    "actor_initialization": "/home/hatepp/piper/RL/twice_step/piper_push/checkpoints/full_gpu_3m/best.pt",
+    "critic_initialization": "scratch",
+    "task": "push_return"
+  },
+  "network": {
+    "actor_hidden_dims": [
+      512,
+      256,
+      256
+    ],
+    "critic_hidden_dims": [
+      512,
+      256,
+      256
+    ],
+    "activation": "relu"
+  },
+  "environment": {
+    "randomize_reset": true,
+    "block_offset_min": 0.07,
+    "block_offset_max": 0.09,
+    "block_lateral_jitter": 0.01,
+    "joint_noise_deg": 5.0
+  },
+  "reward": {
+    "reward_mode": "directional",
+    "k_approach": 2.0,
+    "k_lateral": 2.0,
+    "k_wrong_side": 3.0,
+    "k_height": 2.0,
+    "k_progress": 20.0,
+    "push_height_offset": 0.013,
+    "kz": 0.0,
+    "kt": 0.0,
+    "kv": 0.0,
+    "kw": 0.0,
+    "fmax": 1.0,
+    "kf": 0.0,
+    "table_force_free_N": 1.0,
+    "table_force_scale_N": 20.0,
+    "k_table_force": 0.2,
+    "block_down_force_free_N": 0.5,
+    "block_down_force_scale_N": 5.0,
+    "k_block_down_force": 0.2
+  },
+  "return_task": {
+    "home_tolerance_deg": 2.0,
+    "home_velocity_limit": 0.1,
+    "home_hold_steps": 25,
+    "release_clearance_m": 0.01,
+    "return_start_probability": 0.25,
+    "return_start_joint_noise_deg": 20.0,
+    "max_steps": 600,
+    "k_home": 0.5,
+    "k_release": 0.2,
+    "k_return_speed": 0.01,
+    "k_extra_table_force": 0.05,
+    "k_extra_down_force": 0.1,
+    "cycle_bonus": 100.0
+  },
+  "task": "push_return",
+  "frame_skip": 20,
+  "joint_step": 0.02,
+  "max_steps": 600
+}

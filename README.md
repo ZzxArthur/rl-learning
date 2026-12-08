@@ -2,88 +2,100 @@
   <img src="readme-cover.png" alt="小机器人在笔记本前学习，身旁是学习笔记、张量积木和机械臂的温暖插画" width="100%">
 </p>
 
-<h1 align="center">🌱 从零开始的强化学习</h1>
+<h1 align="center">🌱 从零开始的强化学习：从 CartPole 到 6 轴机械臂！</h1>
 
 <p align="center">
-  <strong>一个新手的学习笔记，欢迎批评、纠错和一起交流。</strong><br>
-  从看懂一个张量开始，慢慢走向自己的算法与机器人。
+  <strong>一份持续生长的 RL 实战手账，欢迎拍砖、捉虫、一起折腾 🤖✨</strong><br>
+  从看不懂一个张量开始，一路敲到自己的 PPO / SAC，再到让真·六轴机械臂在桌面上推方块、乖乖回位！
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-Learning-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python：学习中">
-  <img src="https://img.shields.io/badge/PyTorch-Practicing-EE4C2C?style=flat&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch：练习中">
-  <img src="https://img.shields.io/badge/Stage-Continuous_PPO-14B8A6?style=flat" alt="当前阶段：连续动作PPO">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-CUDA-EE4C2C?style=flat&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/MuJoCo_&_Warp-64_Parallel_Envs-14B8A6?style=flat" alt="MuJoCo Warp">
+  <img src="https://img.shields.io/badge/Stage-PiPER_Push_&_Return-FF6B6B?style=flat" alt="当前阶段：PiPER推块与回位">
   <img src="https://img.shields.io/badge/Feedback-Welcome-F59E0B?style=flat" alt="欢迎批评与建议">
 </p>
 
 <p align="center">
-  <a href="first_step/">📚 查看练习</a> ·
-  <a href="强化学习指南.txt">🧭 完整学习路线</a> ·
-  <a href="https://github.com/ZzxArthur/rl-learning/issues">💬 给我提个建议</a>
+  <a href="twice_step/piper_push/">🦾 最新进展：PiPER 推块</a> ·
+  <a href="twice_step/piper_push/PUSH_RETURN.md">🔁 推块+自主回位</a> ·
+  <a href="first_step/">📚 基础练习</a> ·
+  <a href="强化学习指南.txt">🧭 学习路线</a> ·
+  <a href="https://github.com/ZzxArthur/rl-learning/issues">💬 给我提建议</a>
 </p>
 
 ---
 
-## 👋 你好，我还是一名新手
+## 👋 你好，欢迎来到我的 RL 练级现场！
 
-这个仓库记录我学习强化学习的过程：写过的练习、遇到的问题，以及通过实验得到的一点点理解，也方便我在不同电脑上继续学习。
+这个仓库记录了我从零啃强化学习的全过程：写过的代码、踩过的物理穿模坑、半夜跑崩的训练曲线，以及一次次“居然真的动起来了！”的小惊喜。
 
-之前主要跟着教程手敲代码。现在希望逐步弄清楚每一步为什么这样写，自己完成实现和验证，并且能解释程序的行为和实验结果。
+最早我只是跟着教程手敲代码；现在一边坚持自己搞懂公式、梯度流向和环境设计，一边和 AI 助手搭档（基础算法与环境核心自己写，GPU 并行仿真、评估绘图和真机脚本等重工程由 AI 协助，每处贡献都老实记账），把算法一步步从玩具环境搬到了 **6 轴松灵 PiPER 机械臂**上！
 
-部分练习参考教程完成，学习中也会查阅官方文档、借助 AI 解释概念和检查代码。我会继续练习脱离参考独立实现，把自己的理解和问题都记录下来。
+> 🚀 **最新战报（2026-12-08）：机械臂不光会推方块，还学会了“推完松手、自己回家待命”！**
+>
+> - **纯推块状态版（42 维 SAC + MuJoCo Warp 64 路 GPU 并行，300 万步）**：把一块自己 3D 打印、实测 **36.42 g** 的方块从四个随机方向推入 8 cm 目标区，10 局 CPU 独立评估 **10/10 全部成功**（平均终点误差约 10.9 mm），还顺手给机械臂加上了“别狠砸桌子、别死压方块”的接触力惩罚；扩大初态扰动范围后依然 **9/10 成功**。
+> - **推块 → 自主卸力 → 回位待命（52 维 SAC，300 万步）**：全程**不写任何硬编码回位控制器**，完全由同一个 Actor 输出动作！把方块稳稳推进目标区后，机械臂自己抬手撤离、丝滑回到从真机 `can0` 采回来的 `home` 姿态；你在窗口里把方块挪走，它还能重新上前再推一次！300 万步模型在 10 局完整任务评估中拿下了 **10/10 推到位 + 10/10 完整回位**（平均方块误差约 7.8 mm，回位最大轴误差均值约 1.24°）。
+> - *诚实声明*：目前推块仍在 MuJoCo 状态仿真阶段，还没有接相机和上真机；持续交互 GUI 的真实手感与下一步视觉接入正在推进中。详细记录见 [学习交接](学习交接.md) 与 [PUSH_RETURN.md](twice_step/piper_push/PUSH_RETURN.md)。
 
-> 📍 **当前进度（2026-11-16）：离散 PPO 基础闭环完成，进入连续动作 PPO。**
-> 已完成引导式 REINFORCE/DQN、用户主导的 LunarLander DQN，以及用户编写核心的 PPO CartPole。当前保存模型在固定100个种子的评估中均为500分；多训练种子稳定性尚未验证。下一步在空的 `twice_step/ppo_pendulum/networks.py` 实现高斯策略网络；SAC 和机器人项目仍待完成。最新任务以 [学习交接](学习交接.md) 和源码为准。
+---
 
-## 🧩 现在在练什么？
+## 🎮 练级进度条
 
-| 主题 | 当前状态与重点 |
-| --- | --- |
-| 🔢 Python / PyTorch 与基础 RL | 已有练习和项目实践，在新问题中继续巩固。 |
-| 🧠 REINFORCE / DQN | 基础项目闭环完成，有教师审查、纠错和部分工具补写。 |
-| 🎲 离散 PPO | 训练、保存与独立评估闭环完成；用户主导算法核心，教师补部分工程工具。 |
-| 🎛️ 连续动作 PPO | 当前任务：Pendulum 的高斯策略与价值网络。 |
-| 🛠️ 项目工程 | 继续练职责、梯度流向、实验记录与独立验证。 |
-| 🦾 SAC / 机器人 / 视觉 | 后续方向，尚未完成相应独立项目。 |
+| 关卡 | 内容 | 当前状态 | 亮点 / 战绩 |
+| --- | --- | --- | --- |
+| 🌱 **新手村** | Python / PyTorch / 表格法 RL | ✅ 已通关 | 从张量、TD(0)、Q-Learning 打好地基 |
+| 🎯 **策略与值函数** | REINFORCE · DQN (CartPole & LunarLander) | ✅ 已通关 | 独立跑通训练、保存、评估与梯度诊断闭环 |
+| 🎲 **PPO 进阶** | 离散 PPO (CartPole) → 连续高斯 PPO (Pendulum) | ✅ 已通关 | CartPole 固定 100 种子稳拿 500 分，迈入连续动作空间 |
+| 🌊 **SAC 实战** | 手写 SAC (Pendulum → MuJoCo Reacher) | ✅ 已通关 | 亲手实现双 Critic、自动熵调节，并做速度惩罚对照实验 |
+| 🦾 **初探机械臂** | PiPER Reach (PPO / SAC+HER) & Sim2Real 探路 | 🧪 已验证 | 跑通仿真到点；完成真机 `can0` 抓包、FK 校验、双路 DaBai 相机接入与影子推理 |
+| 📦 **桌面推块主线** | PiPER Push & 自主卸力回位 (GPU SAC) | 🔥 **正在热练** | 3D 打印实测方块建模、真机初始姿态同步、42 维推块 **10/10**、52 维推块+回位 **10/10** |
+| 👀 **视觉 & 真机部署** | 全局/腕部双相机 RGB → 真机 Push Sim2Real | 🔜 下一站 | 先在仿真接通视觉状态，再一步步推向真机桌面！ |
 
-## 🧭 一步步往前走
+---
+
+## 🗺️ 升级路线图
 
 ```mermaid
 flowchart LR
-    A["🌱 基础练习<br/>已有实践"] --> B["🧠 算法项目<br/>当前：连续PPO → SAC"]
-    B --> C["🦾 机械臂仿真<br/>状态输入 → 双相机视觉"]
-    C --> D["🌉 Sim2Real<br/>逐步走向真机"]
-    style A fill:#DCFCE7,stroke:#86EFAC,color:#14532D
-    style B fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#1E3A8A
-    style C fill:#FFF7ED,stroke:#FDBA74,color:#7C2D12
-    style D fill:#F5F3FF,stroke:#C4B5FD,color:#4C1D95
+    A["🌱 基础与经典算法<br/>REINFORCE / DQN<br/>PPO / SAC ✅"] --> B["🦾 机械臂 Reach<br/>仿真 + CAN/相机探路 ✅"]
+    B --> C["📦 桌面推块 Push<br/>42维轻推 + 52维自主回位 🔥"]
+    C --> D["👀 视觉策略<br/>全局 + 腕部双相机 🔜"]
+    D --> E["🌉 真机 Sim2Real<br/>虚实同步推块 🎯"]
+    style A fill:#DCFCE7,stroke:#22C55E,color:#14532D
+    style B fill:#DCFCE7,stroke:#22C55E,color:#14532D
+    style C fill:#EFF6FF,stroke:#2563EB,stroke-width:3px,color:#1E3A8A
+    style D fill:#FFF7ED,stroke:#FDBA74,color:#7C2D12
+    style E fill:#F5F3FF,stroke:#C4B5FD,color:#4C1D95
 ```
 
-接下来复用表格方法、REINFORCE、DQN 和简化 Actor-Critic/GAE 的经验，逐步独立实现 PPO、SAC。之后继续学习机械臂仿真、腕部与全局双相机，以及 Sim2Real。代码能运行、一个项目闭环和多条件稳定表现分别记录，不用一次高奖励代替完整能力证明。
+代码能跑通、单条件拿高分、多条件稳住不翻车、真正搬上真机——这四件事我都老老实实分开记账，绝不拿一次漂亮的曲线吹成“全自动通用机器人” 😄。
 
-这是长期路线，我会根据实际掌握情况逐步推进。
+---
 
-## 📂 仓库里有什么？
+## 📂 仓库藏宝图
 
-| 入口 | 内容 |
+| 入口 | 里面装了什么？ |
 | --- | --- |
-| [📚 first_step/](first_step/) | 按学习顺序积累的基础练习，部分文件保留了调试说明和实验结果。 |
-| [🛠️ twice_step/](twice_step/) | 引导式项目、用户主导的DQN迁移和正在开始的PPO项目。 |
-| [🧭 强化学习指南.txt](强化学习指南.txt) | 长期学习路线、教学方式和阶段验收要求，会随学习情况调整。 |
-| [📍 学习交接.md](学习交接.md) | 当前任务、学习证据边界与未来约十步。 |
-| [🗂️ 历史记录.md](历史记录.md) | 已发生的实现、检查、贡献和失败记录。 |
-| [🧵 强化学习发展主线](强化学习发展主线_逐页要点与讲稿.md) | 问题驱动的算法总览、讲稿与个人教学定位。 |
+| [📦 twice_step/piper_push/](twice_step/piper_push/) | **当前主战场！** PiPER 桌面推块仿真、3D 打印方块 STL/SCAD、MuJoCo Warp 64 路 GPU SAC 训练、接触力分析报告，以及最新的 [推块+自主回位任务](twice_step/piper_push/PUSH_RETURN.md)。 |
+| [🦾 twice_step/piper_reach/](twice_step/piper_reach/) | 6 轴 PiPER Reach 任务（PPO / SAC+HER）与 [Sim2Real 真机终端](twice_step/piper_reach/sim2real/README.md)（`can0` 通信、双相机显示、影子推理）。 |
+| [🛠️ twice_step/](twice_step/) | 从 `reinforce_cartpole`、`dqn_LunarLander-v3`、`ppo_pendulum` 到 `sac_reacher` 的全部算法项目实战。 |
+| [📚 first_step/](first_step/) | 最初按学习顺序攒下的基础练习，保留了不少调试碎碎念和实验输出。 |
+| [🧭 强化学习指南.txt](强化学习指南.txt) | 长期学习地图与阶段验收标准。 |
+| [📍 学习交接.md](学习交接.md) & [🗂️ 历史记录.md](历史记录.md) | 详细的任务交接、贡献边界、实验踩坑日志与历史档案。 |
+| [🧵 强化学习发展主线](强化学习发展主线_逐页要点与讲稿.md) | 按问题演进梳理的 RL 算法脉络与笔记。 |
 
-## 💬 欢迎批评，也欢迎一起学习
+---
 
-我目前经验有限，代码和理解中可能有不准确、考虑不周的地方。**如果你发现问题，很欢迎直接指出来。**
+## 💬 欢迎捉虫，也欢迎一起卷！
 
-无论是公式理解、张量形状、代码结构、命名习惯，还是测试和实验结论，都欢迎通过 [Issue](https://github.com/ZzxArthur/rl-learning/issues) 交流。如果能说明问题所在、解释原因，或者推荐适合初学者的资料，我会非常感谢。
+我还在一路摸索的路上，不管是**奖励函数设计得不够优雅、物理接触参数设得太粗糙、代码结构有坑**，还是**真机 Sim2Real 的避坑经验**，都非常欢迎直接在 [Issue](https://github.com/ZzxArthur/rl-learning/issues) 里喊我！
 
-对收到的反馈，我会认真查证、学习，并结合自己的实验逐步改进。也欢迎同样从基础开始的朋友一起交流。
+如果你也在从零学强化学习或者折腾机械臂，欢迎 Star 一起互相监督、交流踩坑心得～
 
 <p align="center">
-  <strong>感谢愿意花时间阅读、纠错和分享经验的你。🌻</strong><br>
+  <strong>感谢路过、点开、甚至愿意帮忙挑刺的你！🌻🤖</strong><br>
   <sub>封面为 AI 辅助生成的学习主题插画。</sub>
 </p>
 

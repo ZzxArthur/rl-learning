@@ -2,6 +2,8 @@
 
 本项目从桌面方块短距离平推开始，后续沿用同一实物场景接入视觉。策略第一阶段接收关节、末端、方块和目标状态。当前先推进 MuJoCo 状态版，虚实同步作为后续部署候选方案。
 
+新增完整任务：[推块后自主卸力、回位并持续响应新方块状态](PUSH_RETURN.md)。使用单独的52维SAC任务和训练目录，保留下面原来的42维纯推块模型；连续推理的机械臂动作全部由Actor输出。
+
 ## 运行场景
 
 ```bash
@@ -25,6 +27,23 @@
 优先读取同目录的 `sac_contact_randomized_best.pt`；新模型尚未生成时，继续使用历史 `sac_directional_best.pt`。先用 10 个不重复随机种子评分，再从其中随机选 5 局，在一个 MuJoCo 窗口中按原动作序列依次回放。推理默认从 Actor 的策略分布采样动作，并以每局种子设置 Torch 采样种子；添加 `--deterministic` 可切换到 `tanh(mean)` 均值动作，原 `--stochastic` 参数仍可使用。成功依据环境中连续 10 步到位停稳的判定，另行统计掉落与超时、总奖励和最终 XY 平面误差。逐局记录及汇总覆盖保存到 `evaluation_results.json`。添加 `--no-render` 可只评分，`--checkpoint` 可指定历史权重路径，`--output` 可将记录写入指定文件。
 
 评估从权重恢复网络结构、随机初态和奖励配置。旧权重保持单层 256 Tanh、固定初态及旧奖励；新权重使用三层网络和扰动初态。随机环境评估按方块位于目标右、左、上、下依次轮换；10 局对应 3/3/2/2 局，另行汇总各侧成功率。方块的径向、切向位置和关节角仍由种子随机生成。回放保存并复用 `seed + reset_options`，恢复原初态及原动作序列。结果记录初始方块位置、关节角和桌力/下压力的均值与峰值。初态采样随机性与策略动作采样随机性是两件事，当前没有额外外力或传感器噪声测试。观测仍为 42 维、动作为 6 维。不同奖励版本的总奖励不宜直接横比，应比较成功率、终点误差和接触载荷。评估文件主要代码由 AI 助手完成。
+
+### 逐局接触力曲线
+
+已保存 [本轮 10 局力图册](checkpoints/full_gpu_3m/force_report/index.html) 和 [诊断记录](checkpoints/full_gpu_3m/force_report/README.md)。图中展示机械臂碰桌载荷及向下压块力，保留每 0.002 秒物理子步的原始峰值，灰区表示结束前 0.4 秒；阈值来自该权重的奖励配置，属于免罚线，不是官方限力值。查看其他权重时，在评估命令中加入 `--record-forces`，再运行绘图脚本。
+
+本轮复用刚才评估的相同种子、初态选项和策略采样方式：
+
+```bash
+/home/hatepp/miniconda3/envs/piper/bin/python -B twice_step/piper_push/evaluate.py --reference twice_step/piper_push/checkpoints/full_gpu_3m/evaluation_best_10.json --num-episodes 10 --num-visualize 0 --no-render --record-forces --output twice_step/piper_push/checkpoints/full_gpu_3m/evaluation_best_10_forces.json
+/home/hatepp/miniconda3/envs/piper/bin/python -B twice_step/piper_push/plot_evaluation_forces.py --evaluation twice_step/piper_push/checkpoints/full_gpu_3m/evaluation_best_10_forces.json --output-dir twice_step/piper_push/checkpoints/full_gpu_3m/force_report
+```
+
+子步记录默认关闭，本轮只增加可选记录与绘图，没有修改奖励、动作、成功条件或模型。绘图文件主要代码由 AI 助手完成。
+
+2026-12-06 已用相同权重、种子和方向完成 [扩大初态范围的10局评估](checkpoints/full_gpu_3m/perturbation_large_10/README.md)：关节候选扰动从±5°改为±10°，方块径向偏移从7–9cm改为4–12cm，切向偏移从±1cm改为±2cm。本次9/10成功，原范围10/10；逐局力曲线见 [扩大扰动力图册](checkpoints/full_gpu_3m/perturbation_large_10/forces/index.html)。范围包括更近和更远的位置，不能理解为每局都更难；目标仍固定，没有额外施加外力。
+
+`evaluate.py` 的 `--joint-noise-deg`（度）、`--block-offset-min`、`--block-offset-max`、`--block-lateral-jitter`（后三项单位米）仅覆盖评估环境。`--reference` 恢复参考评估的实际初态配置、种子、方向与采样动作方式，显式参数优先；不传覆盖参数或参考文件时仍沿用权重保存的训练配置。
 
 ## GPU 并行版：物理、奖励、经验池和 SAC 更新
 
